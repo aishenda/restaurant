@@ -1,0 +1,14 @@
+# 生产环境配置
+logging:
+  level:
+    com.restaurant: info
+    com.baomidou.mybatisplus: warn
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+server:
+  tomcat:
+    max-threads: 200
+    accept-count: 100

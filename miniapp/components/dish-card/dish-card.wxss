@@ -1,0 +1,100 @@
+.dish-card {
+  display: flex;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(45, 42, 38, 0.05);
+  margin-bottom: 20rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.dish-img {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 20rpx;
+  flex-shrink: 0;
+  background: #F5F0EA;
+}
+
+.dish-info {
+  flex: 1;
+  margin-left: 24rpx;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dish-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2D2A26;
+  line-height: 1.4;
+}
+
+.dish-desc {
+  font-size: 22rpx;
+  color: #A39E98;
+  margin-top: 8rpx;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.dish-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.dish-sales {
+  font-size: 20rpx;
+  color: #C4BDB5;
+  margin-left: 12rpx;
+}
+
+.dish-actions {
+  display: flex;
+  align-items: center;
+}
+
+.dish-add-btn {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: #C97B4A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(201, 123, 74, 0.35);
+}
+
+.dish-add-icon {
+  width: 20rpx;
+  height: 4rpx;
+  background: #fff;
+  border-radius: 2rpx;
+  position: relative;
+}
+
+.dish-add-icon::after {
+  content: '';
+  position: absolute;
+  width: 4rpx;
+  height: 20rpx;
+  background: #fff;
+  border-radius: 2rpx;
+  top: -8rpx;
+  left: 8rpx;
+}
+
+.dish-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: linear-gradient(135deg, #C97B4A, #E09A6B);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx 0 20rpx 0;
+}

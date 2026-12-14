@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "悦味轩",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "empty": "/components/empty/empty",
+    "dish-card": "/components/dish-card/dish-card",
+    "load-more": "/components/load-more/load-more"
+  }
+}

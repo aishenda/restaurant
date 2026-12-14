@@ -1,0 +1,13 @@
+<view class="popup-mask {{show ? 'popup-show' : ''}}" bindtap="onMask">
+  <view class="popup-body popup-{{type}} {{show ? 'popup-body-show' : ''}}" catchtap="noop">
+    <view class="popup-header" wx:if="{{title}}">
+      <text class="popup-title">{{title}}</text>
+      <view class="popup-close" wx:if="{{showClose}}" bindtap="onClose">
+        <view class="popup-close-icon"></view>
+      </view>
+    </view>
+    <view class="popup-content">
+      <slot></slot>
+    </view>
+  </view>
+</view>

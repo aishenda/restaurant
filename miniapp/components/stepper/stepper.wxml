@@ -1,0 +1,9 @@
+<view class="stepper stepper-{{size}}">
+  <view class="stepper-btn {{value <= min ? 'disabled' : ''}}" bindtap="onMinus">
+    <view class="stepper-minus"></view>
+  </view>
+  <view class="stepper-value">{{value}}</view>
+  <view class="stepper-btn {{value >= max ? 'disabled' : ''}}" bindtap="onPlus">
+    <view class="stepper-plus"></view>
+  </view>
+</view>

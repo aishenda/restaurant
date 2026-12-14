@@ -1,0 +1,313 @@
+/* ============================================
+   全局设计系统 — 轻量简约现代移动端风格
+   主色: 温润陶土色 #C97B4A
+   背景: 暖白 #FAF7F2
+   圆角 + 柔和阴影 + 充足留白
+   ============================================ */
+
+page {
+  --color-primary: #C97B4A;
+  --color-primary-light: #F0E0D2;
+  --color-primary-dark: #A85F32;
+  --color-bg: #FAF7F2;
+  --color-bg-white: #FFFFFF;
+  --color-text: #2D2A26;
+  --color-text-secondary: #6B6560;
+  --color-text-hint: #A39E98;
+  --color-border: #F0EBE5;
+  --color-danger: #E5553D;
+  --color-success: #52B788;
+
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 28rpx;
+  --radius-xl: 36rpx;
+
+  --shadow-sm: 0 2rpx 12rpx rgba(45, 42, 38, 0.05);
+  --shadow-md: 0 6rpx 24rpx rgba(45, 42, 38, 0.08);
+  --shadow-lg: 0 12rpx 40rpx rgba(45, 42, 38, 0.12);
+
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 28rpx;
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 文字层级 ---------- */
+.text-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.text-subtitle {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.text-body {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.text-caption {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  line-height: 1.5;
+}
+
+.text-price {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+  font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
+}
+
+.text-price::before {
+  content: '¥';
+  font-size: 22rpx;
+  margin-right: 2rpx;
+}
+
+.text-price-large {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
+}
+
+.text-price-large::before {
+  content: '¥';
+  font-size: 28rpx;
+  margin-right: 2rpx;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+}
+
+.card-compact {
+  padding: 24rpx;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: var(--radius-lg);
+  font-size: 30rpx;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  padding: 0 40rpx;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 24rpx rgba(201, 123, 74, 0.35);
+}
+
+.btn-primary:active {
+  background: var(--color-primary-dark);
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.btn-secondary:active {
+  opacity: 0.85;
+}
+
+.btn-text {
+  background: transparent;
+  color: var(--color-primary);
+  height: auto;
+  padding: 8rpx 16rpx;
+  font-size: 28rpx;
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  color: #FFFFFF;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.btn-small {
+  height: 64rpx;
+  padding: 0 28rpx;
+  font-size: 26rpx;
+  border-radius: var(--radius-md);
+}
+
+/* ---------- 表单输入框（现代风格，无传统边框） ---------- */
+.form-item {
+  background: var(--color-bg-white);
+  border-radius: var(--radius-md);
+  margin-bottom: 20rpx;
+  padding: 28rpx 32rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+
+.form-item-focus {
+  box-shadow: 0 0 0 2rpx var(--color-primary), var(--shadow-sm);
+}
+
+.form-label {
+  width: 160rpx;
+  font-size: 28rpx;
+  color: var(--color-text);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--color-text);
+  height: 48rpx;
+}
+
+.form-input-placeholder {
+  color: var(--color-text-hint);
+  font-size: 28rpx;
+}
+
+.form-textarea {
+  flex: 1;
+  min-height: 120rpx;
+  font-size: 28rpx;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* ---------- 标签 Tag ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.tag-danger {
+  background: rgba(229, 85, 61, 0.1);
+  color: var(--color-danger);
+}
+
+.tag-success {
+  background: rgba(82, 183, 136, 0.12);
+  color: var(--color-success);
+}
+
+/* ---------- 布局工具 ---------- */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ellipsis-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ---------- 分割线 ---------- */
+.divider {
+  height: 1rpx;
+  background: var(--color-border);
+  margin: 20rpx 0;
+}
+
+/* ---------- 安全区域底部 ---------- */
+.safe-bottom {
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 页面容器 ---------- */
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+  box-sizing: border-box;
+}
+
+.page-with-bar {
+  padding-bottom: 180rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 32rpx 32rpx 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.section-title::before {
+  content: '';
+  width: 8rpx;
+  height: 28rpx;
+  background: var(--color-primary);
+  border-radius: 4rpx;
+  margin-right: 16rpx;
+}

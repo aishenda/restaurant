@@ -1,0 +1,94 @@
+<view class="page">
+  <!-- 用户卡片 -->
+  <view class="user-card">
+    <view class="user-avatar" bindtap="onLogin">
+      <image wx:if="{{userInfo && userInfo.avatar}}" class="avatar-img" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <view wx:else class="avatar-placeholder">未登录</view>
+    </view>
+    <view class="user-info">
+      <block wx:if="{{hasLogin && userInfo}}">
+        <text class="user-name">{{userInfo.nickname || '微信用户'}}</text>
+        <text class="user-phone">{{userInfo.phone || '未绑定手机号'}}</text>
+      </block>
+      <block wx:else>
+        <text class="user-name">点击登录</text>
+        <text class="user-phone">登录后享更多服务</text>
+      </block>
+    </view>
+    <view class="user-edit" wx:if="{{hasLogin}}" bindtap="onLogout">
+      <text>退出</text>
+    </view>
+  </view>
+
+  <!-- 订单入口 -->
+  <view class="card order-entry">
+    <view class="flex-between">
+      <text class="text-subtitle">我的订单</text>
+      <text class="btn-text" data-status="null" bindtap="goOrders">全部订单 ›</text>
+    </view>
+    <view class="order-grid">
+      <view class="order-grid-item" data-status="0" bindtap="goOrders">
+        <view class="order-grid-icon icon-1">
+          <image class="order-grid-img" src="/images/status-pending.png" mode="aspectFit"></image>
+        </view>
+        <text>待确认</text>
+      </view>
+      <view class="order-grid-item" data-status="1" bindtap="goOrders">
+        <view class="order-grid-icon icon-2">
+          <image class="order-grid-img" src="/images/status-progress.png" mode="aspectFit"></image>
+        </view>
+        <text>进行中</text>
+      </view>
+      <view class="order-grid-item" data-status="3" bindtap="goOrders">
+        <view class="order-grid-icon icon-3">
+          <image class="order-grid-img" src="/images/status-done.png" mode="aspectFit"></image>
+        </view>
+        <text>已完成</text>
+      </view>
+      <view class="order-grid-item" data-status="4" bindtap="goOrders">
+        <view class="order-grid-icon icon-4">
+          <image class="order-grid-img" src="/images/status-cancel.png" mode="aspectFit"></image>
+        </view>
+        <text>已取消</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 服务菜单 -->
+  <view class="card menu-card">
+    <view class="menu-item" bindtap="goReservations">
+      <view class="menu-icon menu-icon-resv">
+        <image class="menu-icon-img" src="/images/menu-resv.png" mode="aspectFit"></image>
+      </view>
+      <text class="menu-text">我的预约</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goCart">
+      <view class="menu-icon menu-icon-cart">
+        <image class="menu-icon-img" src="/images/menu-cart.png" mode="aspectFit"></image>
+      </view>
+      <text class="menu-text">购物车</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="callStore">
+      <view class="menu-icon menu-icon-phone">
+        <image class="menu-icon-img" src="/images/menu-phone.png" mode="aspectFit"></image>
+      </view>
+      <text class="menu-text">联系客服</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 门店信息 -->
+  <view class="card store-info-card" wx:if="{{storeInfo.storeName}}">
+    <view class="text-subtitle">{{storeInfo.storeName}}</view>
+    <view class="text-caption store-map-row" bindtap="openMap">
+      <text>{{storeInfo.storeAddress}}</text>
+      <text class="map-nav-btn">导航 ›</text>
+    </view>
+    <view class="text-caption">{{storeInfo.businessHours}}</view>
+    <view class="text-caption" bindtap="callStore" style="color:#C97B4A;">{{storeInfo.storePhone}}（拨打）</view>
+  </view>
+
+  <view class="version text-caption">悦味轩 v1.0.0</view>
+</view>

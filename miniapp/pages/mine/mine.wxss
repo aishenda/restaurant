@@ -1,0 +1,177 @@
+.user-card {
+  margin: 32rpx;
+  padding: 48rpx 40rpx;
+  background: linear-gradient(135deg, #C97B4A, #E09A6B);
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 12rpx 40rpx rgba(201, 123, 74, 0.3);
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+  border: 4rpx solid rgba(255, 255, 255, 0.4);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 22rpx;
+}
+
+.user-info {
+  flex: 1;
+  margin-left: 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.user-phone {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.user-edit {
+  padding: 12rpx 24rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 24rpx;
+  font-size: 22rpx;
+  color: #fff;
+}
+
+/* 订单入口 */
+.order-entry {
+  margin: 0 32rpx 24rpx;
+}
+
+.order-grid {
+  display: flex;
+  margin-top: 32rpx;
+}
+
+.order-grid-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 22rpx;
+  color: #6B6560;
+}
+
+.order-grid-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-grid-img {
+  width: 42rpx;
+  height: 42rpx;
+}
+
+.icon-1 { background: linear-gradient(135deg, #FFE8D6, #FFD4B8); }
+.icon-2 { background: linear-gradient(135deg, #D4E8E0, #B8D8CC); }
+.icon-3 { background: linear-gradient(135deg, #D6E8FF, #B8D4F8); }
+.icon-4 { background: linear-gradient(135deg, #F0EBE5, #E0D8CF); }
+
+/* 菜单 */
+.menu-card {
+  margin: 0 32rpx 24rpx;
+  padding: 8rpx 32rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #F5F0EA;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 16rpx;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menu-icon-img {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.menu-icon-resv { background: linear-gradient(135deg, #F0E0D2, #E0C9B0); }
+.menu-icon-cart { background: linear-gradient(135deg, #E8DFF5, #D4C8EA); }
+.menu-icon-phone { background: linear-gradient(135deg, #D4E8E0, #B8D8CC); }
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #2D2A26;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #C4BDB5;
+}
+
+/* 门店 */
+.store-info-card {
+  margin: 0 32rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.store-map-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.map-nav-btn {
+  color: #C97B4A;
+  background: #F0E0D2;
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+  font-size: 22rpx;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.version {
+  text-align: center;
+  padding: 32rpx;
+}

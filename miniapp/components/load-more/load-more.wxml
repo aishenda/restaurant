@@ -1,0 +1,14 @@
+<view class="load-more">
+  <block wx:if="{{status === 'loading'}}">
+    <view class="load-more-loading"></view>
+    <text class="load-more-text">加载中...</text>
+  </block>
+  <block wx:elif="{{status === 'nomore'}}">
+    <view class="load-more-line"></view>
+    <text class="load-more-text">{{text || '没有更多了'}}</text>
+    <view class="load-more-line"></view>
+  </block>
+  <block wx:else>
+    <text class="load-more-text">{{text || '上拉加载更多'}}</text>
+  </block>
+</view>

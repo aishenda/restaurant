@@ -1,0 +1,71 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: restaurant-server
+  profiles:
+    active: dev
+
+  # MySQL 数据源 —— 上线请替换为真实地址/账号/密码
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/restaurant_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      validation-query: SELECT 1
+
+  # Redis —— 上线请替换为真实地址/密码
+  redis:
+    host: localhost
+    port: 6379
+    password:           # 无密码留空
+    database: 0
+    timeout: 5000ms
+    lettuce:
+      pool:
+        max-active: 20
+        max-idle: 8
+        min-idle: 2
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+# MyBatis-Plus
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.restaurant.entity
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      banner: false
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 业务配置 —— 上线请替换为微信小程序 AppID / AppSecret
+restaurant:
+  wx:
+    app-id: wx3688a98cb0c322bc        # 替换为你的小程序 AppID
+    app-secret: 7fa40f6fcbad1e27e8369f5f8bdb6cd6  # 替换为你的小程序 AppSecret
+  token:
+    expire-seconds: 604800            # token 有效期 7 天
+    header: token
+  idempotent:
+    key-prefix: "idem:"
+    expire-seconds: 60
+
+logging:
+  level:
+    com.restaurant: info

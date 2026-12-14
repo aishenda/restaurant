@@ -1,0 +1,104 @@
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+}
+
+.cart-clear {
+  color: #E5553D;
+}
+
+.cart-list {
+  padding: 0 32rpx;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  position: relative;
+}
+
+.cart-item-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 20rpx;
+  flex-shrink: 0;
+  background: #F5F0EA;
+}
+
+.cart-item-info {
+  flex: 1;
+  margin-left: 24rpx;
+  min-width: 0;
+}
+
+.cart-item-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.cart-item-del {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.del-icon {
+  width: 24rpx;
+  height: 24rpx;
+  position: relative;
+  opacity: 0.35;
+}
+
+.del-icon::before,
+.del-icon::after {
+  content: '';
+  position: absolute;
+  width: 28rpx;
+  height: 3rpx;
+  background: #2D2A26;
+  top: 50%;
+  left: 50%;
+  border-radius: 2rpx;
+}
+
+.del-icon::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.del-icon::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.checkout-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  padding: 20rpx 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -4rpx 24rpx rgba(45, 42, 38, 0.06);
+  z-index: 100;
+}
+
+.checkout-info {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.checkout-btn {
+  width: 240rpx;
+}

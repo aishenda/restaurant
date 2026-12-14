@@ -1,0 +1,76 @@
+<view class="page page-with-bar">
+  <!-- 订单类型 -->
+  <view class="section-title">订单类型</view>
+  <view class="type-wrap">
+    <view class="type-item {{orderType === 1 ? 'active' : ''}}" data-type="1" bindtap="onTypeChange">
+      <view class="type-name">堂食点单</view>
+      <view class="type-desc">到店后凭桌号就餐</view>
+    </view>
+    <view class="type-item {{orderType === 2 ? 'active' : ''}}" data-type="2" bindtap="onTypeChange">
+      <view class="type-name">预点单</view>
+      <view class="type-desc">到店前预先点好</view>
+    </view>
+  </view>
+
+  <!-- 用餐信息 -->
+  <view class="section-title">用餐信息</view>
+  <view class="form-wrap">
+    <view class="form-item">
+      <text class="form-label">桌号</text>
+      <input class="form-input" placeholder="如 A01（可选）" placeholder-class="form-input-placeholder"
+        value="{{tableNo}}" data-field="tableNo" bindinput="onInput" maxlength="10"></input>
+    </view>
+    <view class="form-item">
+      <text class="form-label">用餐人数</text>
+      <input class="form-input" type="number" placeholder="请输入用餐人数" placeholder-class="form-input-placeholder"
+        value="{{peopleCount}}" data-field="peopleCount" bindinput="onInput" maxlength="2"></input>
+    </view>
+    <view class="form-item form-textarea-wrap">
+      <text class="form-label">备注</text>
+      <textarea class="form-textarea" placeholder="如少辣、不要香菜等" placeholder-class="form-input-placeholder"
+        value="{{remark}}" data-field="remark" bindinput="onInput" maxlength="100"></textarea>
+    </view>
+  </view>
+
+  <!-- 菜品清单 -->
+  <view class="section-title">菜品清单（{{items.length}}）</view>
+  <view class="item-list">
+    <view class="order-item" wx:for="{{items}}" wx:key="id">
+      <image class="order-item-img" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="order-item-info">
+        <view class="text-body ellipsis">{{item.dishName}}</view>
+        <view class="text-caption" wx:if="{{item.specName}}">{{item.specName}}</view>
+      </view>
+      <view class="order-item-right">
+        <text class="text-body">x{{item.quantity}}</text>
+        <text class="text-price order-item-price">{{item.subtotal}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 金额汇总 -->
+  <view class="card total-card">
+    <view class="flex-between">
+      <text class="text-body">菜品合计</text>
+      <text class="text-body">¥{{total}}</text>
+    </view>
+    <view class="flex-between">
+      <text class="text-body">优惠</text>
+      <text class="text-body">-¥0.00</text>
+    </view>
+    <view class="divider"></view>
+    <view class="flex-between">
+      <text class="text-subtitle">应付金额</text>
+      <text class="text-price-large">{{total}}</text>
+    </view>
+  </view>
+
+  <!-- 提交栏 -->
+  <view class="submit-bar safe-bottom">
+    <view class="submit-info">
+      <text class="text-body">合计</text>
+      <text class="text-price-large">{{total}}</text>
+    </view>
+    <view class="btn btn-primary submit-btn" bindtap="onSubmit" loading="{{submitting}}">提交订单</view>
+  </view>
+</view>

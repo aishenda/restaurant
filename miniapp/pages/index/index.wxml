@@ -1,0 +1,83 @@
+<view class="page">
+  <!-- 顶部欢迎 -->
+  <view class="hero">
+    <view class="hero-content">
+      <text class="hero-title">悦味轩</text>
+      <text class="hero-sub">家常中餐 · 现炒现做 · 鲜香四溢</text>
+    </view>
+  </view>
+
+  <!-- 轮播 -->
+  <view class="banner-wrap" wx:if="{{banners.length > 0}}">
+    <swiper class="banner-swiper" circular autoplay interval="4000" indicator-dots indicator-active-color="#C97B4A" indicator-color="rgba(255,255,255,0.4)">
+      <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-link="{{item.link}}">
+        <image class="banner-img" src="{{item.image}}" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 门店信息卡 -->
+  <view class="card store-card" wx:if="{{storeInfo.storeName}}">
+    <view class="flex-between">
+      <view class="flex-1">
+        <view class="text-subtitle">{{storeInfo.storeName}}</view>
+        <view class="text-caption store-hours">
+          <text class="store-dot"></text>
+          {{storeInfo.businessHours}} 营业中
+        </view>
+        <view class="text-caption store-addr ellipsis" bindtap="openMap">
+          <text>{{storeInfo.storeAddress}}</text>
+          <text class="addr-nav">导航</text>
+        </view>
+      </view>
+      <view class="store-call" bindtap="callStore">
+        <image class="store-call-img" src="/images/icon-phone.png" mode="aspectFit"></image>
+        <text>拨打</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 公告 -->
+  <view class="notice-bar" wx:if="{{storeInfo.notice}}">
+    <view class="notice-icon">促</view>
+    <text class="notice-text ellipsis">{{storeInfo.notice}}</text>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-grid">
+    <view class="quick-item" bindtap="goMenu">
+      <view class="quick-icon quick-icon-1">
+        <image class="quick-icon-img" src="/images/quick-order.png" mode="aspectFit"></image>
+      </view>
+      <text class="quick-text">在线点单</text>
+    </view>
+    <view class="quick-item" bindtap="goReservation">
+      <view class="quick-icon quick-icon-2">
+        <image class="quick-icon-img" src="/images/quick-resv.png" mode="aspectFit"></image>
+      </view>
+      <text class="quick-text">预约订座</text>
+    </view>
+    <view class="quick-item" bindtap="goCart">
+      <view class="quick-icon quick-icon-3">
+        <image class="quick-icon-img" src="/images/quick-cart.png" mode="aspectFit"></image>
+      </view>
+      <text class="quick-text">购物车</text>
+    </view>
+  </view>
+
+  <!-- 推荐菜品 -->
+  <view class="section-title">招牌推荐</view>
+  <view class="recommend-list">
+    <dish-card
+      wx:for="{{recommendDishes}}"
+      wx:key="id"
+      dish="{{item}}"
+      quantity="{{0}}"
+      bind:add="onDishAdd"
+      bind:tap="onDishTap">
+    </dish-card>
+  </view>
+
+  <!-- 空状态 -->
+  <empty wx:if="{{!loading && recommendDishes.length === 0}}" text="暂无推荐菜品" btn-text="去看看菜单" bind:action="goMenu"></empty>
+</view>

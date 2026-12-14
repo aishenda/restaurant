@@ -1,0 +1,25 @@
+<view class="login-page">
+  <!-- Logo -->
+  <view class="login-hero">
+    <view class="login-logo">悦</view>
+    <text class="login-title">悦味轩</text>
+    <text class="login-subtitle">家常中餐 · 现炒现做</text>
+  </view>
+
+  <!-- 登录卡片 -->
+  <view class="login-card">
+    <view class="login-desc">微信一键登录</view>
+    <view class="login-tip">登录后可预约订座、在线点单、查看订单</view>
+
+    <button class="btn btn-primary btn-block login-btn" bindtap="onLogin" loading="{{loading}}">
+      微信一键登录
+    </button>
+
+    <view class="login-agreement">
+      <text class="login-agreement-text">登录即代表同意</text>
+      <text class="login-agreement-link">《用户协议》</text>
+      <text class="login-agreement-text">和</text>
+      <text class="login-agreement-link">《隐私政策》</text>
+    </view>
+  </view>
+</view>

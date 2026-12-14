@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>悦味轩 · 管理后台</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --primary: #C97B4A; --primary-dark: #A85F32; --primary-light: #F0E0D2;
+  --bg: #F5F3F0; --white: #fff; --text: #2D2A26; --text2: #6B6560; --hint: #A39E98;
+  --border: #EDE8E2; --danger: #E5553D; --success: #52B788; --warning: #F0A030;
+}
+body { font-family: -apple-system, 'PingFang SC', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+
+/* ===== Login ===== */
+.login-wrap { display:flex; align-items:center; justify-content:center; min-height:100vh; background: linear-gradient(135deg, #F5F0EA 0%, #E8D5C4 100%); }
+.login-card { background:#fff; border-radius:24px; padding:48px 40px; width:400px; box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+.login-logo { width:72px; height:72px; background: linear-gradient(135deg, var(--primary), #E09A6B); border-radius:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; color:#fff; font-size:32px; font-weight:700; }
+.login-title { text-align:center; font-size:24px; font-weight:600; margin-bottom:8px; }
+.login-sub { text-align:center; color:var(--hint); margin-bottom:36px; }
+.form-group { margin-bottom:20px; }
+.form-group label { display:block; font-size:13px; color:var(--text2); margin-bottom:8px; font-weight:500; }
+.form-group input { width:100%; height:48px; border:2px solid var(--border); border-radius:14px; padding:0 16px; font-size:15px; outline:none; transition: all 0.2s; background:#FAFAFA; }
+.form-group input:focus { border-color: var(--primary); background:#fff; box-shadow: 0 0 0 4px rgba(201,123,74,0.1); }
+.btn { display:inline-flex; align-items:center; justify-content:center; height:48px; border-radius:14px; font-size:15px; font-weight:500; cursor:pointer; border:none; transition: all 0.2s; padding:0 24px; }
+.btn-primary { background: var(--primary); color:#fff; width:100%; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-sm { height:36px; padding:0 16px; font-size:13px; border-radius:10px; }
+.btn-outline { background:transparent; border:1.5px solid var(--border); color:var(--text2); }
+.btn-outline:hover { border-color:var(--primary); color:var(--primary); }
+.btn-danger { background: rgba(229,85,61,0.1); color: var(--danger); }
+.btn-danger:hover { background: var(--danger); color:#fff; }
+.btn-success { background: rgba(82,183,136,0.15); color: var(--success); }
+.btn-success:hover { background: var(--success); color:#fff; }
+.btn-warning { background: rgba(240,160,48,0.15); color: var(--warning); }
+
+/* ===== Layout ===== */
+.app { display:none; min-height:100vh; }
+.sidebar { position:fixed; left:0; top:0; bottom:0; width:220px; background:#2D2A26; color:#fff; z-index:100; display:flex; flex-direction:column; }
+.sidebar-logo { padding:24px 20px; display:flex; align-items:center; gap:12px; border-bottom:1px solid rgba(255,255,255,0.08); }
+.sidebar-logo .icon { width:40px; height:40px; background:var(--primary); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; }
+.sidebar-logo .name { font-size:16px; font-weight:600; }
+.sidebar-nav { flex:1; padding:16px 12px; overflow-y:auto; }
+.nav-item { display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:12px; cursor:pointer; color:rgba(255,255,255,0.6); font-size:14px; margin-bottom:4px; transition: all 0.2s; }
+.nav-item:hover { background:rgba(255,255,255,0.08); color:#fff; }
+.nav-item.active { background:var(--primary); color:#fff; }
+.nav-item .nav-icon { width:20px; text-align:center; font-size:16px; }
+.sidebar-footer { padding:16px 20px; border-top:1px solid rgba(255,255,255,0.08); }
+
+.main { margin-left:220px; padding:24px 32px; min-height:100vh; }
+.page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+.page-title { font-size:22px; font-weight:600; }
+.page-desc { color:var(--hint); font-size:13px; margin-top:4px; }
+
+/* ===== Dashboard Cards ===== */
+.stat-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:20px; margin-bottom:28px; }
+.stat-card { background:#fff; border-radius:20px; padding:24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+.stat-card .label { font-size:13px; color:var(--hint); margin-bottom:8px; }
+.stat-card .value { font-size:32px; font-weight:700; }
+.stat-card .value.primary { color:var(--primary); }
+.stat-card .value.danger { color:var(--danger); }
+.stat-card .value.success { color:var(--success); }
+.stat-card .sub { font-size:12px; color:var(--hint); margin-top:6px; }
+
+/* ===== Table ===== */
+.card { background:#fff; border-radius:20px; padding:24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); margin-bottom:20px; }
+.card-title { font-size:16px; font-weight:600; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; }
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; padding:12px 16px; font-size:12px; color:var(--hint); font-weight:500; border-bottom:1px solid var(--border); }
+td { padding:14px 16px; border-bottom:1px solid var(--border); font-size:13px; }
+tr:hover td { background:#FAFAFA; }
+.tag { display:inline-flex; align-items:center; padding:3px 10px; border-radius:20px; font-size:12px; }
+.tag-green { background:rgba(82,183,136,0.12); color:#3A9A6E; }
+.tag-orange { background:rgba(201,123,74,0.12); color:var(--primary); }
+.tag-red { background:rgba(229,85,61,0.1); color:var(--danger); }
+.tag-gray { background:rgba(163,158,152,0.12); color:var(--hint); }
+
+/* ===== Modal ===== */
+.modal-mask { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.45); z-index:1000; align-items:center; justify-content:center; }
+.modal-mask.show { display:flex; }
+.modal { background:#fff; border-radius:24px; padding:32px; width:520px; max-height:85vh; overflow-y:auto; }
+.modal-title { font-size:18px; font-weight:600; margin-bottom:24px; }
+.modal .form-row { display:flex; gap:16px; margin-bottom:16px; }
+.modal .form-row .form-group { flex:1; margin-bottom:0; }
+.modal-footer { display:flex; justify-content:flex-end; gap:12px; margin-top:28px; }
+textarea { width:100%; min-height:80px; border:2px solid var(--border); border-radius:14px; padding:12px 16px; font-size:14px; outline:none; resize:vertical; }
+textarea:focus { border-color:var(--primary); }
+select { width:100%; height:48px; border:2px solid var(--border); border-radius:14px; padding:0 16px; font-size:14px; outline:none; background:#FAFAFA; }
+
+/* ===== Toolbar ===== */
+.toolbar { display:flex; gap:12px; margin-bottom:20px; align-items:center; flex-wrap:wrap; }
+.toolbar input, .toolbar select { height:40px; border:1.5px solid var(--border); border-radius:12px; padding:0 14px; font-size:13px; outline:none; background:#fff; }
+.toolbar input:focus { border-color:var(--primary); }
+
+/* ===== Pagination ===== */
+.pagination { display:flex; justify-content:center; align-items:center; gap:8px; margin-top:20px; }
+.pagination button { height:36px; min-width:36px; border:1.5px solid var(--border); border-radius:10px; background:#fff; cursor:pointer; font-size:13px; }
+.pagination button.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+.pagination button:disabled { opacity:0.4; cursor:not-allowed; }
+
+/* ===== Misc ===== */
+.text-right { text-align:right; }
+.text-center { text-align:center; }
+.empty { text-align:center; padding:48px; color:var(--hint); }
+.mt-2 { margin-top:16px; }
+.mb-2 { margin-bottom:16px; }
+.flex { display:flex; gap:8px; align-items:center; }
+.toast { position:fixed; top:24px; right:24px; background:#2D2A26; color:#fff; padding:12px 24px; border-radius:14px; font-size:14px; z-index:2000; display:none; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+.toast.show { display:block; animation: fadeIn 0.3s; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+
+/* Map Picker */
+.map-picker-wrap { position:relative; }
+.map-picker-wrap input { width:100%; height:44px; border:2px solid var(--border); border-radius:12px; padding:0 14px; font-size:14px; outline:none; background:#FAFAFA; }
+.map-picker-wrap input:focus { border-color:var(--primary); background:#fff; }
+.map-search-results { position:absolute; top:48px; left:0; right:0; background:#fff; border:1px solid var(--border); border-radius:12px; max-height:240px; overflow-y:auto; z-index:500; display:none; box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+.map-search-item { padding:12px 16px; cursor:pointer; border-bottom:1px solid var(--border); }
+.map-search-item:hover { background:#F5F0EA; }
+.map-search-item .name { font-size:14px; color:var(--text); }
+.map-search-item .addr { font-size:12px; color:var(--hint); margin-top:2px; }
+.amap-container { width:100%; height:360px; border-radius:14px; margin-top:12px; border:2px solid var(--border); overflow:hidden; }
+.map-tip { font-size:12px; color:var(--hint); margin-top:8px; text-align:center; }
+</style>
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== Login ===== -->
+<div class="login-wrap" id="loginPage">
+  <div class="login-card">
+    <div class="login-logo">悦</div>
+    <div class="login-title">悦味轩 管理后台</div>
+    <div class="login-sub">请输入管理员账号密码登录</div>
+    <div class="form-group">
+      <label>账号</label>
+      <input type="text" id="loginUser" placeholder="请输入账号" value="admin">
+    </div>
+    <div class="form-group">
+      <label>密码</label>
+      <input type="password" id="loginPass" placeholder="请输入密码" value="admin123">
+    </div>
+    <button class="btn btn-primary" onclick="doLogin()">登 录</button>
+  </div>
+</div>
+
+<!-- ===== Main App ===== -->
+<div class="app" id="app">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="icon">悦</div>
+      <div class="name">悦味轩后台</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard')">
+        <span class="nav-icon">&#9632;</span> 仪表盘
+      </div>
+      <div class="nav-item" data-page="dish" onclick="switchPage('dish')">
+        <span class="nav-icon">&#9733;</span> 菜品管理
+      </div>
+      <div class="nav-item" data-page="category" onclick="switchPage('category')">
+        <span class="nav-icon">&#9776;</span> 分类管理
+      </div>
+      <div class="nav-item" data-page="order" onclick="switchPage('order')">
+        <span class="nav-icon">&#9743;</span> 订单管理
+      </div>
+      <div class="nav-item" data-page="reservation" onclick="switchPage('reservation')">
+        <span class="nav-icon">&#9998;</span> 预约管理
+      </div>
+      <div class="nav-item" data-page="banner" onclick="switchPage('banner')">
+        <span class="nav-icon">&#10022;</span> 轮播管理
+      </div>
+      <div class="nav-item" data-page="config" onclick="switchPage('config')">
+        <span class="nav-icon">&#9881;</span> 门店配置
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="nav-item" onclick="doLogout()" style="margin:0;">
+        <span class="nav-icon">&#8617;</span> 退出登录
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="main">
+    <!-- Dashboard -->
+    <div class="page-content" id="page-dashboard">
+      <div class="page-header">
+        <div><div class="page-title">仪表盘</div><div class="page-desc">经营数据一览</div></div>
+        <button class="btn btn-outline btn-sm" onclick="loadDashboard()">&#8635; 刷新</button>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+    </div>
+
+    <!-- Dish -->
+    <div class="page-content" id="page-dish" style="display:none;">
+      <div class="page-header">
+        <div><div class="page-title">菜品管理</div><div class="page-desc">管理菜品上下架与信息</div></div>
+        <button class="btn btn-primary btn-sm" onclick="openDishModal()">+ 新增菜品</button>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <input type="text" id="dishKeyword" placeholder="搜索菜品名称" oninput="loadDishes()">
+          <select id="dishCategoryFilter" onchange="loadDishes()"><option value="">全部分类</option></select>
+          <select id="dishStatusFilter" onchange="loadDishes()">
+            <option value="">全部状态</option><option value="1">上架</option><option value="0">下架</option>
+          </select>
+        </div>
+        <table><thead><tr>
+          <th>ID</th><th>菜品名称</th><th>分类</th><th>价格</th><th>销量</th><th>状态</th><th>操作</th>
+        </tr></thead><tbody id="dishTable"></tbody></table>
+        <div class="pagination" id="dishPage"></div>
+      </div>
+    </div>
+
+    <!-- Category -->
+    <div class="page-content" id="page-category" style="display:none;">
+      <div class="page-header">
+        <div><div class="page-title">分类管理</div><div class="page-desc">管理菜品分类</div></div>
+        <button class="btn btn-primary btn-sm" onclick="openCatModal()">+ 新增分类</button>
+      </div>
+      <div class="card">
+        <table><thead><tr>
+          <th>ID</th><th>名称</th><th>排序</th><th>状态</th><th>操作</th>
+        </tr></thead><tbody id="catTable"></tbody></table>
+      </div>
+    </div>
+
+    <!-- Order -->
+    <div class="page-content" id="page-order" style="display:none;">
+      <div class="page-header">
+        <div><div class="page-title">订单管理</div><div class="page-desc">查看与处理订单</div></div>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <input type="text" id="orderNoFilter" placeholder="搜索订单号" oninput="loadOrders()">
+          <select id="orderStatusFilter" onchange="loadOrders()">
+            <option value="">全部状态</option>
+            <option value="0">待确认</option><option value="1">已确认</option>
+            <option value="2">制作中</option><option value="3">已完成</option><option value="4">已取消</option>
+          </select>
+        </div>
+        <table><thead><tr>
+          <th>订单号</th><th>金额</th><th>类型</th><th>支付</th><th>状态</th><th>时间</th><th>操作</th>
+        </tr></thead><tbody id="orderTable"></tbody></table>
+        <div class="pagination" id="orderPage"></div>
+      </div>
+    </div>
+
+    <!-- Reservation -->
+    <div class="page-content" id="page-reservation" style="display:none;">
+      <div class="page-header">
+        <div><div class="page-title">预约管理</div><div class="page-desc">处理顾客预约</div></div>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <input type="text" id="resvPhoneFilter" placeholder="搜索手机号" oninput="loadResvs()">
+          <select id="resvStatusFilter" onchange="loadResvs()">
+            <option value="">全部状态</option>
+            <option value="0">待确认</option><option value="1">已确认</option>
+            <option value="2">已取消</option><option value="3">已完成</option><option value="4">已拒绝</option>
+          </select>
+        </div>
+        <table><thead><tr>
+          <th>预约号</th><th>联系人</th><th>电话</th><th>人数</th><th>日期</th><th>时段</th><th>状态</th><th>操作</th>
+        </tr></thead><tbody id="resvTable"></tbody></table>
+        <div class="pagination" id="resvPage"></div>
+      </div>
+    </div>
+
+    <!-- Banner -->
+    <div class="page-content" id="page-banner" style="display:none;">
+      <div class="page-header">
+        <div><div class="page-title">轮播管理</div><div class="page-desc">管理首页轮播图</div></div>
+        <button class="btn btn-primary btn-sm" onclick="openBannerModal()">+ 新增轮播</button>
+      </div>
+      <div class="card">
+        <table><thead><tr>
+          <th>ID</th><th>标题</th><th>图片</th><th>链接</th><th>排序</th><th>状态</th><th>操作</th>
+        </tr></thead><tbody id="bannerTable"></tbody></table>
+      </div>
+    </div>
+
+    <!-- Config -->
+    <div class="page-content" id="page-config" style="display:none;">
+      <div class="page-header">
+        <div><div class="page-title">门店配置</div><div class="page-desc">管理门店基础信息与预约设置</div></div>
+        <button class="btn btn-primary btn-sm" onclick="saveConfig()">保存配置</button>
+      </div>
+      <div class="card">
+        <div class="card-title">基础信息</div>
+        <div class="form-row">
+          <div class="form-group"><label>门店名称</label><input type="text" id="cfg_store_name"></div>
+          <div class="form-group"><label>联系电话</label><input type="text" id="cfg_store_phone"></div>
+        </div>
+        <div class="form-group"><label>门店地址</label><input type="text" id="cfg_store_address"></div>
+
+        <!-- 高德地图选点 -->
+        <div class="form-group">
+          <label>地图选点（搜索地址或点击地图选择位置）</label>
+          <div class="map-picker-wrap">
+            <input type="text" id="mapSearchInput" placeholder="输入地址搜索，如：上海南京西路1288号" autocomplete="off" oninput="onMapSearch(this.value)">
+            <div id="mapSearchResults" class="map-search-results"></div>
+            <div id="amapContainer" class="amap-container"></div>
+            <div class="map-tip">点击地图任意位置可精确选择门店位置，地址和经纬度会自动填入</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>纬度 (Latitude)</label><input type="text" id="cfg_store_lat" placeholder="31.230390"></div>
+          <div class="form-group"><label>经度 (Longitude)</label><input type="text" id="cfg_store_lng" placeholder="121.473700"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>营业时间</label><input type="text" id="cfg_business_hours" placeholder="如: 10:30-21:30"></div>
+          <div class="form-group"><label>门店公告</label><input type="text" id="cfg_notice" placeholder="如: 堂食满100减10"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">预约设置</div>
+        <div class="form-row">
+          <div class="form-group"><label>最少提前预约天数</label><input type="number" id="cfg_min_booking_days" value="0"></div>
+          <div class="form-group"><label>最多提前预约天数</label><input type="number" id="cfg_max_booking_days" value="30"></div>
+        </div>
+        <div class="form-group">
+          <label>可预约时间段（用英文逗号分隔）</label>
+          <textarea id="cfg_time_slots" placeholder="11:00-11:30,11:30-12:00,18:00-18:30,18:30-19:00" style="min-height:100px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Modals ===== -->
+<!-- Dish Modal -->
+<div class="modal-mask" id="dishModal">
+  <div class="modal">
+    <div class="modal-title" id="dishModalTitle">新增菜品</div>
+    <input type="hidden" id="dishId">
+    <div class="form-group"><label>菜品名称</label><input type="text" id="dishName" placeholder="如：宫保鸡丁"></div>
+    <div class="form-row">
+      <div class="form-group"><label>分类</label><select id="dishCatId"></select></div>
+      <div class="form-group"><label>价格（元）</label><input type="number" id="dishPrice" placeholder="38.00"></div>
+    </div>
+    <div class="form-group"><label>图片 URL</label><input type="text" id="dishImage" placeholder="https://..."></div>
+    <div class="form-group"><label>描述</label><textarea id="dishDesc" placeholder="菜品简介"></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>排序</label><input type="number" id="dishSort" value="0"></div>
+      <div class="form-group"><label>推荐</label>
+        <select id="dishRecommend"><option value="0">否</option><option value="1">是</option></select>
+      </div>
+      <div class="form-group"><label>状态</label>
+        <select id="dishStatus"><option value="1">上架</option><option value="0">下架</option></select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('dishModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveDish()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- Category Modal -->
+<div class="modal-mask" id="catModal">
+  <div class="modal" style="width:400px;">
+    <div class="modal-title" id="catModalTitle">新增分类</div>
+    <input type="hidden" id="catId">
+    <div class="form-group"><label>分类名称</label><input type="text" id="catName" placeholder="如：招牌热菜"></div>
+    <div class="form-row">
+      <div class="form-group"><label>排序</label><input type="number" id="catSort" value="0"></div>
+      <div class="form-group"><label>状态</label>
+        <select id="catStatus"><option value="1">启用</option><option value="0">禁用</option></select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('catModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveCat()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- Banner Modal -->
+<div class="modal-mask" id="bannerModal">
+  <div class="modal" style="width:440px;">
+    <div class="modal-title" id="bannerModalTitle">新增轮播</div>
+    <input type="hidden" id="bannerId">
+    <div class="form-group"><label>标题</label><input type="text" id="bannerTitle" placeholder="如：招牌菜推荐"></div>
+    <div class="form-group"><label>图片 URL</label><input type="text" id="bannerImage" placeholder="https://..."></div>
+    <div class="form-group"><label>跳转链接</label><input type="text" id="bannerLink" placeholder="/pages/menu/menu"></div>
+    <div class="form-row">
+      <div class="form-group"><label>排序</label><input type="number" id="bannerSort" value="0"></div>
+      <div class="form-group"><label>状态</label>
+        <select id="bannerStatus"><option value="1">上架</option><option value="0">下架</option></select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('bannerModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveBanner()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 高德地图 JS API -->
+<script>window._AMapSecurityConfig={securityJsCode:"ec0c1bda5f1c1dbb1d92626c4880108d"};</script>
+<script src="https://webapi.amap.com/maps?v=2.0&key=21979cc2865258130321ede303607107&plugin=AMap.PlaceSearch,AMap.Geocoder,AMap.AutoComplete,AMap.Geolocation"></script>
+
+<script>
+// ===== AMap 地图选点 + 高德搜索 =====
+var amap = null, amapMarker = null, amapGeocoder = null, amapPlaceSearch = null, amapAutoComplete = null;
+var searchTimer = null;
+
+function initAMap(lat, lng) {
+  if (typeof AMap === 'undefined') {
+    document.getElementById('amapContainer').innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#999;">地图加载失败，请检查网络或 API Key</div>';
+    return;
+  }
+  var center = [lng || 121.4737, lat || 31.23039];
+  amap = new AMap.Map('amapContainer', { zoom: 16, center: center });
+  amapMarker = new AMap.Marker({ position: center, draggable: true });
+  amap.add(amapMarker);
+  amapGeocoder = new AMap.Geocoder();
+
+  // 高德搜索：AutoComplete（联想搜索）+ PlaceSearch（备用）
+  amapAutoComplete = new AMap.AutoComplete({ citylimit: false, city: '全国' });
+  amapPlaceSearch = new AMap.PlaceSearch({ pageSize: 8, citylimit: false, extensions: 'all' });
+
+  // 点击地图 → 逆地理编码
+  amap.on('click', function(e) {
+    var pos = [e.lnglat.getLng(), e.lnglat.getLat()];
+    amapMarker.setPosition(pos);
+    reverseGeocode(pos[0], pos[1]);
+  });
+
+  // 拖动标记 → 逆地理编码
+  amapMarker.on('dragend', function() {
+    var pos = amapMarker.getPosition();
+    reverseGeocode(pos.getLng(), pos.getLat());
+  });
+}
+
+function reverseGeocode(lng, lat) {
+  amapGeocoder.getAddress([lng, lat], function(status, result) {
+    if (status === 'complete' && result.regeocode) {
+      document.getElementById('cfg_store_address').value = result.regeocode.formattedAddress;
+      document.getElementById('cfg_store_lat').value = lat.toFixed(6);
+      document.getElementById('cfg_store_lng').value = lng.toFixed(6);
+    }
+  });
+}
+
+// ===== 高德 AutoComplete 联想搜索 =====
+function onMapSearch(keyword) {
+  var box = document.getElementById('mapSearchResults');
+  clearTimeout(searchTimer);
+  if (!keyword || keyword.length < 2) { box.style.display = 'none'; return; }
+  if (!amapAutoComplete) {
+    searchTimer = setTimeout(function() { onMapSearch(keyword); }, 500);
+    return;
+  }
+  searchTimer = setTimeout(function() {
+    amapAutoComplete.search(keyword, function(status, result) {
+      if (status !== 'complete' || !result.tips || !result.tips.length) {
+        // AutoComplete 无结果时用 PlaceSearch 补充
+        if (amapPlaceSearch) {
+          amapPlaceSearch.search(keyword, function(st2, res2) {
+            if (st2 === 'complete' && res2.poiList && res2.poiList.pois && res2.poiList.pois.length) {
+              renderPoiResults(res2.poiList.pois);
+            } else {
+              box.innerHTML = '<div class="map-search-item" style="color:#999;">未找到相关地点</div>';
+              box.style.display = 'block';
+            }
+          });
+        } else {
+          box.innerHTML = '<div class="map-search-item" style="color:#999;">未找到相关地点</div>';
+          box.style.display = 'block';
+        }
+        return;
+      }
+      renderTipResults(result.tips);
+    });
+  }, 300);
+}
+
+function renderTipResults(tips) {
+  var box = document.getElementById('mapSearchResults');
+  var html = '';
+  tips.forEach(function(tip) {
+    if (!tip.location) return;
+    var name = (tip.name || '').replace(/'/g, '');
+    var addr = (tip.address instanceof Array ? tip.address.join('') : tip.address || '').replace(/'/g, '');
+    var dist = tip.district ? tip.district + ' ' : '';
+    html += '<div class="map-search-item" onclick="selectPoi(' + tip.location.getLng() + ',' + tip.location.getLat() + ',\'' + name + '\',\'' + addr + '\')">'
+      + '<div class="name">' + name + '</div>'
+      + '<div class="addr">' + dist + addr + '</div></div>';
+  });
+  box.innerHTML = html || '<div class="map-search-item" style="color:#999;">未找到相关地点</div>';
+  box.style.display = 'block';
+}
+
+function renderPoiResults(pois) {
+  var box = document.getElementById('mapSearchResults');
+  var html = '';
+  pois.forEach(function(poi) {
+    if (!poi.location) return;
+    var name = (poi.name || '').replace(/'/g, '');
+    var addr = (poi.address instanceof Array ? poi.address.join('') : poi.address || '').replace(/'/g, '');
+    var dist = poi.cityname ? (poi.cityname + (poi.adname || '')) : '';
+    html += '<div class="map-search-item" onclick="selectPoi(' + poi.location.getLng() + ',' + poi.location.getLat() + ',\'' + name + '\',\'' + addr + '\')">'
+      + '<div class="name">' + name + '</div>'
+      + '<div class="addr">' + dist + addr + (poi.distance ? ' · ' + poi.distance + 'm' : '') + '</div></div>';
+  });
+  box.innerHTML = html || '<div class="map-search-item" style="color:#999;">未找到相关地点</div>';
+  box.style.display = 'block';
+}
+
+function selectPoi(lng, lat, name, addr) {
+  document.getElementById('mapSearchResults').style.display = 'none';
+  document.getElementById('mapSearchInput').value = name;
+  if (amap && amapMarker) {
+    amap.setZoomAndCenter(17, [lng, lat]);
+    amapMarker.setPosition([lng, lat]);
+    reverseGeocode(lng, lat);
+  } else {
+    document.getElementById('cfg_store_lat').value = lat.toFixed(6);
+    document.getElementById('cfg_store_lng').value = lng.toFixed(6);
+    if (addr) document.getElementById('cfg_store_address').value = addr;
+  }
+}
+
+// 点击其他区域关闭搜索结果
+document.addEventListener('click', function(e) {
+  var box = document.getElementById('mapSearchResults');
+  if (box && !e.target.closest('.map-picker-wrap')) box.style.display = 'none';
+});
+
+// ===== Config =====
+const BASE = '/api';
+let TOKEN = localStorage.getItem('adminToken') || '';
+let CUR_PAGE = 'dashboard';
+let dishP = 1, orderP = 1, resvP = 1;
+
+// ===== HTTP =====
+function http(method, url, data) {
+  return fetch(BASE + url, {
+    method,
+    headers: { 'Content-Type': 'application/json', 'admin-token': TOKEN },
+    body: data ? JSON.stringify(data) : undefined
+  }).then(r => r.json()).then(res => {
+    if (res.code === 401) { logout(); throw new Error('请先登录'); }
+    if (res.code !== 200) { showToast(res.msg || '操作失败'); throw new Error(res.msg); }
+    return res.data;
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ===== Auth =====
+function doLogin() {
+  const u = document.getElementById('loginUser').value;
+  const p = document.getElementById('loginPass').value;
+  if (!u || !p) return showToast('请输入账号密码');
+  http('POST', '/admin/login', { username: u, password: p })
+    .then(token => {
+      TOKEN = token;
+      localStorage.setItem('adminToken', token);
+      showApp();
+    }).catch(() => {});
+}
+
+function doLogout() {
+  http('POST', '/admin/logout').catch(() => {});
+  logout();
+}
+
+function logout() {
+  TOKEN = '';
+  localStorage.removeItem('adminToken');
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+}
+
+function showApp() {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  loadDashboard();
+}
+
+// ===== Navigation =====
+function switchPage(page) {
+  CUR_PAGE = page;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelector(`.nav-item[data-page="${page}"]`).classList.add('active');
+  document.querySelectorAll('.page-content').forEach(p => p.style.display = 'none');
+  document.getElementById('page-' + page).style.display = 'block';
+  if (page === 'dashboard') loadDashboard();
+  if (page === 'dish') { loadCategories(); loadDishes(); }
+  if (page === 'category') loadCats();
+  if (page === 'order') loadOrders();
+  if (page === 'reservation') loadResvs();
+  if (page === 'banner') loadBanners();
+  if (page === 'config') loadConfig();
+}
+
+// ===== Dashboard =====
+function loadDashboard() {
+  http('GET', '/admin/dashboard').then(d => {
+    document.getElementById('statGrid').innerHTML = `
+      <div class="stat-card"><div class="label">总营收</div><div class="value primary">&yen;${d.totalRevenue || 0}</div><div class="sub">已支付订单收入</div></div>
+      <div class="stat-card"><div class="label">今日订单</div><div class="value">${d.todayOrderCount || 0}</div><div class="sub">总订单 ${d.orderCount || 0}</div></div>
+      <div class="stat-card"><div class="label">待处理预约</div><div class="value danger">${d.pendingResvCount || 0}</div><div class="sub">总预约 ${d.resvCount || 0}</div></div>
+      <div class="stat-card"><div class="label">待确认订单</div><div class="value danger">${d.pendingOrderCount || 0}</div><div class="sub">需及时处理</div></div>
+      <div class="stat-card"><div class="label">菜品数</div><div class="value success">${d.dishCount || 0}</div><div class="sub">在售菜品</div></div>
+      <div class="stat-card"><div class="label">分类数</div><div class="value">${d.categoryCount || 0}</div><div class="sub">菜品分类</div></div>
+      <div class="stat-card"><div class="label">用户数</div><div class="value">${d.userCount || 0}</div><div class="sub">注册用户</div></div>
+      <div class="stat-card"><div class="label">订单总数</div><div class="value">${d.orderCount || 0}</div><div class="sub">累计订单</div></div>
+    `;
+  });
+}
+
+// ===== Dish =====
+function loadCategories() {
+  http('GET', '/admin/category/list').then(list => {
+    const opts = list.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    document.getElementById('dishCategoryFilter').innerHTML = '<option value="">全部分类</option>' + opts;
+    document.getElementById('dishCatId').innerHTML = opts;
+    document.getElementById('catId').innerHTML = opts;
+  });
+}
+
+function loadDishes() {
+  const kw = document.getElementById('dishKeyword').value;
+  const cat = document.getElementById('dishCategoryFilter').value;
+  const st = document.getElementById('dishStatusFilter').value;
+  const params = new URLSearchParams({ page: dishP, pageSize: 10 });
+  if (kw) params.set('keyword', kw);
+  if (cat) params.set('categoryId', cat);
+  if (st) params.set('status', st);
+  http('GET', '/admin/dish/page?' + params).then(d => {
+    const rows = d.records.map(r => `<tr>
+      <td>${r.id}</td>
+      <td><strong>${r.name}</strong></td>
+      <td>${r.categoryId || '-'}</td>
+      <td>&yen;${r.price}</td>
+      <td>${r.sales || 0}</td>
+      <td>${r.status == 1 ? '<span class="tag tag-green">上架</span>' : '<span class="tag tag-red">下架</span>'}</td>
+      <td class="flex">
+        <button class="btn btn-outline btn-sm" onclick="editDish(${r.id})">编辑</button>
+        <button class="btn btn-sm ${r.status == 1 ? 'btn-warning' : 'btn-success'}" onclick="toggleDish(${r.id},${r.status == 1 ? 0 : 1})">${r.status == 1 ? '下架' : '上架'}</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteDish(${r.id})">删除</button>
+      </td>
+    </tr>`).join('');
+    document.getElementById('dishTable').innerHTML = rows || '<tr><td colspan="7" class="empty">暂无数据</td></tr>';
+    renderPage('dishPage', d, p => { dishP = p; loadDishes(); });
+  });
+}
+
+function openDishModal() {
+  document.getElementById('dishModalTitle').textContent = '新增菜品';
+  document.getElementById('dishId').value = '';
+  document.getElementById('dishName').value = '';
+  document.getElementById('dishPrice').value = '';
+  document.getElementById('dishImage').value = '';
+  document.getElementById('dishDesc').value = '';
+  document.getElementById('dishSort').value = '0';
+  document.getElementById('dishRecommend').value = '0';
+  document.getElementById('dishStatus').value = '1';
+  openModal('dishModal');
+}
+
+function editDish(id) {
+  http('GET', '/dish/detail?id=' + id).then(d => {
+    document.getElementById('dishModalTitle').textContent = '编辑菜品';
+    document.getElementById('dishId').value = d.id;
+    document.getElementById('dishName').value = d.name;
+    document.getElementById('dishCatId').value = d.categoryId;
+    document.getElementById('dishPrice').value = d.price;
+    document.getElementById('dishImage').value = d.image || '';
+    document.getElementById('dishDesc').value = d.description || '';
+    document.getElementById('dishSort').value = d.sort || 0;
+    document.getElementById('dishRecommend').value = d.isRecommend || 0;
+    document.getElementById('dishStatus').value = d.status;
+    openModal('dishModal');
+  });
+}
+
+function saveDish() {
+  const id = document.getElementById('dishId').value;
+  const data = {
+    id: id ? Number(id) : null,
+    name: document.getElementById('dishName').value,
+    categoryId: Number(document.getElementById('dishCatId').value),
+    price: Number(document.getElementById('dishPrice').value),
+    image: document.getElementById('dishImage').value,
+    description: document.getElementById('dishDesc').value,
+    sort: Number(document.getElementById('dishSort').value),
+    isRecommend: Number(document.getElementById('dishRecommend').value),
+    status: Number(document.getElementById('dishStatus').value)
+  };
+  if (!data.name) return showToast('请输入菜品名称');
+  http('POST', '/admin/dish/save', data).then(() => {
+    showToast('保存成功');
+    closeModal('dishModal');
+    loadDishes();
+  });
+}
+
+function toggleDish(id, status) {
+  http('PUT', `/admin/dish/status?id=${id}&status=${status}`).then(() => {
+    showToast('操作成功');
+    loadDishes();
+  });
+}
+
+function deleteDish(id) {
+  if (!confirm('确定删除该菜品？')) return;
+  http('DELETE', '/admin/dish/delete?id=' + id).then(() => {
+    showToast('已删除');
+    loadDishes();
+  });
+}
+
+// ===== Category =====
+function loadCats() {
+  http('GET', '/admin/category/list').then(list => {
+    document.getElementById('catTable').innerHTML = list.map(r => `<tr>
+      <td>${r.id}</td><td><strong>${r.name}</strong></td><td>${r.sort || 0}</td>
+      <td>${r.status == 1 ? '<span class="tag tag-green">启用</span>' : '<span class="tag tag-red">禁用</span>'}</td>
+      <td class="flex">
+        <button class="btn btn-outline btn-sm" onclick='editCat(${JSON.stringify(r)})'>编辑</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteCat(${r.id})">删除</button>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="5" class="empty">暂无数据</td></tr>';
+  });
+}
+
+function openCatModal() {
+  document.getElementById('catModalTitle').textContent = '新增分类';
+  document.getElementById('catId').value = '';
+  document.getElementById('catName').value = '';
+  document.getElementById('catSort').value = '0';
+  document.getElementById('catStatus').value = '1';
+  openModal('catModal');
+}
+
+function editCat(r) {
+  document.getElementById('catModalTitle').textContent = '编辑分类';
+  document.getElementById('catId').value = r.id;
+  document.getElementById('catName').value = r.name;
+  document.getElementById('catSort').value = r.sort || 0;
+  document.getElementById('catStatus').value = r.status;
+  openModal('catModal');
+}
+
+function saveCat() {
+  const id = document.getElementById('catId').value;
+  const data = {
+    id: id ? Number(id) : null,
+    name: document.getElementById('catName').value,
+    sort: Number(document.getElementById('catSort').value),
+    status: Number(document.getElementById('catStatus').value)
+  };
+  if (!data.name) return showToast('请输入分类名称');
+  http('POST', '/admin/category/save', data).then(() => {
+    showToast('保存成功');
+    closeModal('catModal');
+    loadCats();
+  });
+}
+
+function deleteCat(id) {
+  if (!confirm('确定删除该分类？')) return;
+  http('DELETE', '/admin/category/delete?id=' + id).then(() => {
+    showToast('已删除');
+    loadCats();
+  });
+}
+
+// ===== Order =====
+const ORDER_ST = { 0:'待确认', 1:'已确认', 2:'制作中', 3:'已完成', 4:'已取消' };
+const ORDER_TYPE = { 1:'堂食点单', 2:'预点单' };
+const PAY_ST = { 0:'待支付', 1:'已支付', 2:'已退款' };
+
+function loadOrders() {
+  const no = document.getElementById('orderNoFilter').value;
+  const st = document.getElementById('orderStatusFilter').value;
+  const params = new URLSearchParams({ page: orderP, pageSize: 10 });
+  if (no) params.set('orderNo', no);
+  if (st) params.set('orderStatus', st);
+  http('GET', '/admin/order/page?' + params).then(d => {
+    document.getElementById('orderTable').innerHTML = d.records.map(r => `<tr>
+      <td style="font-family:monospace;font-size:12px;">${r.orderNo}</td>
+      <td><strong>&yen;${r.payAmount}</strong></td>
+      <td>${ORDER_TYPE[r.orderType] || '-'}</td>
+      <td>${PAY_ST[r.payStatus] || '-'}</td>
+      <td><span class="tag ${r.orderStatus==3?'tag-green':r.orderStatus==4?'tag-red':'tag-orange'}">${ORDER_ST[r.orderStatus]}</span></td>
+      <td style="font-size:12px;color:var(--hint);">${(r.createTime || '').replace('T',' ').slice(0,16)}</td>
+      <td class="flex">
+        ${r.orderStatus == 0 ? '<button class="btn btn-success btn-sm" onclick="setOrderStatus(' + r.id + ',1)">确认</button>' : ''}
+        ${r.orderStatus == 1 ? '<button class="btn btn-warning btn-sm" onclick="setOrderStatus(' + r.id + ',2)">制作中</button>' : ''}
+        ${r.orderStatus == 2 ? '<button class="btn btn-success btn-sm" onclick="setOrderStatus(' + r.id + ',3)">完成</button>' : ''}
+        ${(r.orderStatus == 0 || r.orderStatus == 1) ? '<button class="btn btn-danger btn-sm" onclick="setOrderStatus(' + r.id + ',4)">取消</button>' : ''}
+      </td>
+    </tr>`).join('') || '<tr><td colspan="7" class="empty">暂无数据</td></tr>';
+    renderPage('orderPage', d, p => { orderP = p; loadOrders(); });
+  });
+}
+
+function setOrderStatus(id, status) {
+  const msg = { 1:'确认订单？', 2:'标记为制作中？', 3:'标记为已完成？', 4:'确定取消该订单？' };
+  if (status == 4 && !confirm(msg[status])) return;
+  http('PUT', `/admin/order/status?id=${id}&status=${status}`).then(() => {
+    showToast('操作成功');
+    loadOrders();
+  });
+}
+
+// ===== Reservation =====
+const RESV_ST = { 0:'待确认', 1:'已确认', 2:'已取消', 3:'已完成', 4:'已拒绝' };
+
+function loadResvs() {
+  const phone = document.getElementById('resvPhoneFilter').value;
+  const st = document.getElementById('resvStatusFilter').value;
+  const params = new URLSearchParams({ page: resvP, pageSize: 10 });
+  if (phone) params.set('phone', phone);
+  if (st) params.set('status', st);
+  http('GET', '/admin/reservation/page?' + params).then(d => {
+    document.getElementById('resvTable').innerHTML = d.records.map(r => `<tr>
+      <td style="font-family:monospace;font-size:12px;">${r.reservationNo}</td>
+      <td>${r.name}</td><td>${r.phone}</td><td>${r.peopleCount}人</td>
+      <td>${r.reservationDate}</td><td>${r.reservationTime}</td>
+      <td><span class="tag ${r.status==1?'tag-green':r.status==0?'tag-orange':'tag-gray'}">${RESV_ST[r.status]}</span></td>
+      <td class="flex">
+        ${r.status == 0 ? '<button class="btn btn-success btn-sm" onclick="setResvStatus(' + r.id + ',1)">确认</button><button class="btn btn-danger btn-sm" onclick="setResvStatus(' + r.id + ',4)">拒绝</button>' : ''}
+        ${r.status == 1 ? '<button class="btn btn-success btn-sm" onclick="setResvStatus(' + r.id + ',3)">完成</button><button class="btn btn-danger btn-sm" onclick="setResvStatus(' + r.id + ',2)">取消</button>' : ''}
+      </td>
+    </tr>`).join('') || '<tr><td colspan="8" class="empty">暂无数据</td></tr>';
+    renderPage('resvPage', d, p => { resvP = p; loadResvs(); });
+  });
+}
+
+function setResvStatus(id, status) {
+  http('PUT', `/admin/reservation/status?id=${id}&status=${status}`).then(() => {
+    showToast('操作成功');
+    loadResvs();
+  });
+}
+
+// ===== Banner =====
+function loadBanners() {
+  http('GET', '/admin/banner/list').then(list => {
+    document.getElementById('bannerTable').innerHTML = list.map(r => `<tr>
+      <td>${r.id}</td><td>${r.title || '-'}</td>
+      <td><img src="${r.image}" style="width:120px;height:50px;object-fit:cover;border-radius:8px;" onerror="this.style.display='none'"></td>
+      <td style="font-size:12px;color:var(--hint);max-width:150px;overflow:hidden;text-overflow:ellipsis;">${r.link || '-'}</td>
+      <td>${r.sort || 0}</td>
+      <td>${r.status == 1 ? '<span class="tag tag-green">上架</span>' : '<span class="tag tag-red">下架</span>'}</td>
+      <td class="flex">
+        <button class="btn btn-outline btn-sm" onclick='editBanner(${JSON.stringify(r)})'>编辑</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteBanner(${r.id})">删除</button>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="7" class="empty">暂无数据</td></tr>';
+  });
+}
+
+function openBannerModal() {
+  document.getElementById('bannerModalTitle').textContent = '新增轮播';
+  document.getElementById('bannerId').value = '';
+  document.getElementById('bannerTitle').value = '';
+  document.getElementById('bannerImage').value = '';
+  document.getElementById('bannerLink').value = '';
+  document.getElementById('bannerSort').value = '0';
+  document.getElementById('bannerStatus').value = '1';
+  openModal('bannerModal');
+}
+
+function editBanner(r) {
+  document.getElementById('bannerModalTitle').textContent = '编辑轮播';
+  document.getElementById('bannerId').value = r.id;
+  document.getElementById('bannerTitle').value = r.title || '';
+  document.getElementById('bannerImage').value = r.image || '';
+  document.getElementById('bannerLink').value = r.link || '';
+  document.getElementById('bannerSort').value = r.sort || 0;
+  document.getElementById('bannerStatus').value = r.status;
+  openModal('bannerModal');
+}
+
+function saveBanner() {
+  const id = document.getElementById('bannerId').value;
+  const data = {
+    id: id ? Number(id) : null,
+    title: document.getElementById('bannerTitle').value,
+    image: document.getElementById('bannerImage').value,
+    link: document.getElementById('bannerLink').value,
+    sort: Number(document.getElementById('bannerSort').value),
+    status: Number(document.getElementById('bannerStatus').value)
+  };
+  if (!data.image) return showToast('请输入图片URL');
+  http('POST', '/admin/banner/save', data).then(() => {
+    showToast('保存成功');
+    closeModal('bannerModal');
+    loadBanners();
+  });
+}
+
+function deleteBanner(id) {
+  if (!confirm('确定删除该轮播图？')) return;
+  http('DELETE', '/admin/banner/delete?id=' + id).then(() => {
+    showToast('已删除');
+    loadBanners();
+  });
+}
+
+// ===== Modal =====
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+// ===== Pagination =====
+function renderPage(elId, data, cb) {
+  const el = document.getElementById(elId);
+  if (data.pages <= 1) { el.innerHTML = ''; return; }
+  let html = `<button ${data.page <= 1 ? 'disabled' : ''} onclick="__page_${elId}(${data.page - 1})">上一页</button>`;
+  for (let i = 1; i <= data.pages; i++) {
+    if (data.pages > 7 && i > 2 && i < data.pages - 1 && Math.abs(i - data.page) > 1) {
+      if (i === 3 || i === data.pages - 2) html += '<button disabled>...</button>';
+      continue;
+    }
+    html += `<button class="${i === data.page ? 'active' : ''}" onclick="__page_${elId}(${i})">${i}</button>`;
+  }
+  html += `<button ${data.page >= data.pages ? 'disabled' : ''} onclick="__page_${elId}(${data.page + 1})">下一页</button>`;
+  el.innerHTML = html;
+  window['__page_' + elId] = cb;
+}
+
+// ===== Config =====
+function loadConfig() {
+  http('GET', '/admin/config/list').then(list => {
+    list.forEach(item => {
+      const el = document.getElementById('cfg_' + item.configKey);
+      if (el) el.value = item.configValue || '';
+    });
+    // 初始化地图
+    var lat = parseFloat(document.getElementById('cfg_store_lat').value) || 31.23039;
+    var lng = parseFloat(document.getElementById('cfg_store_lng').value) || 121.4737;
+    initAMap(lat, lng);
+  });
+}
+
+function saveConfig() {
+  const keys = [
+    'store_name', 'store_phone', 'store_address', 'store_lat', 'store_lng', 'business_hours',
+    'notice', 'min_booking_days', 'max_booking_days', 'time_slots'
+  ];
+  const data = keys.map(k => ({
+    configKey: k,
+    configValue: (document.getElementById('cfg_' + k) || {}).value || ''
+  }));
+  http('POST', '/admin/config/save', data).then(() => {
+    showToast('配置已保存');
+  });
+}
+
+// ===== Init =====
+if (TOKEN) {
+  http('GET', '/admin/dashboard').then(() => showApp()).catch(() => logout());
+}
+</script>
+</body>
+</html>

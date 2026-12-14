@@ -1,0 +1,71 @@
+.tab-scroll {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #FAF7F2;
+  padding: 20rpx 32rpx;
+  white-space: nowrap;
+}
+
+.tab-item {
+  display: inline-flex;
+  align-items: center;
+  height: 60rpx;
+  padding: 0 32rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #6B6560;
+  background: #fff;
+  margin-right: 16rpx;
+  transition: all 0.2s;
+}
+
+.tab-item.active {
+  background: #C97B4A;
+  color: #fff;
+  font-weight: 500;
+}
+
+.order-list {
+  padding: 16rpx 32rpx;
+}
+
+.order-card {
+  padding: 28rpx;
+}
+
+.order-head {
+  margin-bottom: 20rpx;
+}
+
+.order-dishes {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.order-dish-img {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 16rpx;
+  background: #F5F0EA;
+}
+
+.order-dish-more {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 16rpx;
+  background: #F5F0EA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #A39E98;
+}
+
+.order-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}

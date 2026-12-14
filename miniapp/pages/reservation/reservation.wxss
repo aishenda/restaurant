@@ -1,0 +1,186 @@
+.tab-bar {
+  display: flex;
+  margin: 24rpx 32rpx;
+  background: #F0EBE5;
+  border-radius: 20rpx;
+  padding: 8rpx;
+}
+
+.tab-item {
+  flex: 1;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #6B6560;
+  transition: all 0.2s;
+}
+
+.tab-item.active {
+  background: #fff;
+  color: #C97B4A;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(45, 42, 38, 0.08);
+}
+
+/* 日期 */
+.date-scroll {
+  padding: 0 32rpx;
+  white-space: nowrap;
+}
+
+.date-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 120rpx;
+  height: 140rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  margin-right: 16rpx;
+  padding: 16rpx 0;
+  gap: 4rpx;
+  transition: all 0.2s;
+  border: 2rpx solid transparent;
+}
+
+.date-item.active {
+  background: #F0E0D2;
+  border-color: #C97B4A;
+}
+
+.date-label {
+  font-size: 22rpx;
+  color: #A39E98;
+}
+
+.date-item.active .date-label {
+  color: #C97B4A;
+}
+
+.date-day {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2D2A26;
+}
+
+.date-item.active .date-day {
+  color: #C97B4A;
+}
+
+.date-week {
+  font-size: 20rpx;
+  color: #A39E98;
+}
+
+/* 时间 */
+.time-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 32rpx;
+  gap: 16rpx;
+}
+
+.time-item {
+  width: calc(50% - 8rpx);
+  height: 76rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #6B6560;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.time-item.active {
+  background: #F0E0D2;
+  border-color: #C97B4A;
+  color: #C97B4A;
+  font-weight: 500;
+}
+
+/* 人数 */
+.people-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 32rpx;
+  gap: 16rpx;
+}
+
+.people-item {
+  width: calc(33.33% - 12rpx);
+  height: 72rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #6B6560;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.people-item.active {
+  background: #C97B4A;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* 表单 */
+.form-wrap {
+  padding: 0 32rpx;
+}
+
+.form-textarea-wrap {
+  align-items: flex-start;
+}
+
+.submit-wrap {
+  padding: 40rpx 32rpx;
+}
+
+/* 筛选 */
+.filter-bar {
+  display: flex;
+  padding: 16rpx 32rpx;
+  gap: 16rpx;
+}
+
+.filter-item {
+  height: 56rpx;
+  padding: 0 28rpx;
+  background: #fff;
+  border-radius: 28rpx;
+  font-size: 24rpx;
+  color: #6B6560;
+  display: flex;
+  align-items: center;
+}
+
+.filter-item.active {
+  background: #C97B4A;
+  color: #fff;
+}
+
+/* 列表 */
+.resv-list {
+  padding: 16rpx 32rpx;
+}
+
+.resv-item {
+  padding: 28rpx;
+}
+
+.resv-cancel {
+  color: #E5553D;
+}
+
+.resv-order {
+  color: #C97B4A;
+}

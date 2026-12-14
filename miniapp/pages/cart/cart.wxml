@@ -1,0 +1,47 @@
+<view class="page page-with-bar">
+  <!-- 头部 -->
+  <view class="cart-header" wx:if="{{cartList.length > 0}}">
+    <text class="text-body">共 {{count}} 件商品</text>
+    <text class="btn-text cart-clear" bindtap="onClear">清空</text>
+  </view>
+
+  <!-- 列表 -->
+  <view class="cart-list">
+    <view class="cart-item card" wx:for="{{cartList}}" wx:key="id">
+      <image class="cart-item-img" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="cart-item-info">
+        <view class="text-subtitle ellipsis">{{item.dishName}}</view>
+        <view class="tag" wx:if="{{item.specName}}">{{item.specName}}</view>
+        <view class="cart-item-bottom">
+          <text class="text-price">{{item.subtotal}}</text>
+          <stepper
+            value="{{item.quantity}}"
+            size="small"
+            data-item="{{item}}"
+            bind:change="onChange">
+          </stepper>
+        </view>
+      </view>
+      <view class="cart-item-del" data-item="{{item}}" bindtap="onDelete">
+        <view class="del-icon"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <empty
+    wx:if="{{!loading && cartList.length === 0}}"
+    text="购物车还是空的"
+    btn-text="去点单"
+    bind:action="goMenu">
+  </empty>
+
+  <!-- 结算栏 -->
+  <view class="checkout-bar safe-bottom" wx:if="{{cartList.length > 0}}">
+    <view class="checkout-info">
+      <text class="text-body">合计</text>
+      <text class="text-price-large">{{total}}</text>
+    </view>
+    <view class="btn btn-primary checkout-btn" bindtap="goCheckout">去结算</view>
+  </view>
+</view>

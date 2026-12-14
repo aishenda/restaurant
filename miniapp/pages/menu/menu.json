@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "点单",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "empty": "/components/empty/empty",
+    "dish-card": "/components/dish-card/dish-card",
+    "popup": "/components/popup/popup",
+    "stepper": "/components/stepper/stepper",
+    "load-more": "/components/load-more/load-more"
+  }
+}

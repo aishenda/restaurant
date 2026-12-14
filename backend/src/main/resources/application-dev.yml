@@ -1,0 +1,9 @@
+# 开发环境配置（覆盖 application.yml 中同名项）
+logging:
+  level:
+    com.restaurant: debug
+    com.baomidou.mybatisplus: debug
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

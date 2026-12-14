@@ -1,0 +1,62 @@
+<view class="page">
+  <!-- Tab -->
+  <scroll-view class="tab-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view
+      class="tab-item {{currentStatus === item.key ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      data-status="{{item.key}}"
+      bindtap="onTabChange">
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <!-- 列表 -->
+  <view class="order-list">
+    <view class="card order-card" wx:for="{{list}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <!-- 头部 -->
+      <view class="flex-between order-head">
+        <text class="text-caption">{{item.orderNo}}</text>
+        <text class="tag {{item.orderStatus === 3 ? 'tag-success' : item.orderStatus === 4 ? 'tag-danger' : ''}}">
+          {{item.statusText}}
+        </text>
+      </view>
+
+      <!-- 菜品预览 -->
+      <view class="order-dishes">
+        <image
+          class="order-dish-img"
+          wx:for="{{item.itemsPreview}}"
+          wx:for-index="idx"
+          wx:key="idx"
+          src="{{item.image}}"
+          mode="aspectFill">
+        </image>
+        <view class="order-dish-more" wx:if="{{item.items.length > 3}}">+{{item.items.length - 3}}</view>
+      </view>
+
+      <view class="divider"></view>
+
+      <!-- 底部 -->
+      <view class="flex-between">
+        <view>
+          <text class="text-caption">{{item.typeText}} · {{item.timeLabel}}</text>
+          <view class="text-caption" wx:if="{{item.tableNo}}">桌号 {{item.tableNo}}</view>
+        </view>
+        <view class="flex-row">
+          <text class="text-caption">实付</text>
+          <text class="text-price">{{item.payAmount}}</text>
+        </view>
+      </view>
+
+      <!-- 操作 -->
+      <view class="order-actions" wx:if="{{item.orderStatus === 0}}">
+        <view class="btn btn-secondary btn-small" catchtap="onCancel" data-id="{{item.id}}">取消订单</view>
+        <view class="btn btn-primary btn-small" catchtap="onPay" data-id="{{item.id}}" wx:if="{{item.payStatus === 0}}">立即支付</view>
+      </view>
+    </view>
+  </view>
+
+  <empty wx:if="{{list.length === 0 && !loading}}" text="暂无订单" btn-text="去点单" bind:action="goMenu"></empty>
+  <load-more status="{{finished ? 'nomore' : (loading ? 'loading' : 'more')}}"></load-more>
+</view>

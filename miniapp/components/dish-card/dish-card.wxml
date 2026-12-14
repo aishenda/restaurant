@@ -1,0 +1,24 @@
+<view class="dish-card" bindtap="onTap">
+  <image class="dish-img" src="{{dish.image}}" mode="aspectFill" lazy-load></image>
+  <view class="dish-info">
+    <view class="dish-name ellipsis">{{dish.name}}</view>
+    <view class="dish-desc ellipsis-2">{{dish.description}}</view>
+    <view class="dish-bottom">
+      <view class="flex-row">
+        <text class="text-price">{{dish.price}}</text>
+        <text class="dish-sales" wx:if="{{dish.sales > 0}}">已售{{dish.sales}}</text>
+      </view>
+      <view class="dish-actions">
+        <stepper wx:if="{{quantity > 0}}"
+          value="{{quantity}}"
+          size="small"
+          bind:change="onChange">
+        </stepper>
+        <view wx:else class="dish-add-btn" catchtap="onAdd">
+          <view class="dish-add-icon"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="dish-tag" wx:if="{{dish.isRecommend == 1}}">推荐</view>
+</view>

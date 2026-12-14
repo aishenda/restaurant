@@ -1,0 +1,31 @@
+.load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 0;
+  gap: 16rpx;
+}
+
+.load-more-text {
+  font-size: 24rpx;
+  color: #A39E98;
+}
+
+.load-more-line {
+  width: 48rpx;
+  height: 2rpx;
+  background: #F0EBE5;
+}
+
+.load-more-loading {
+  width: 28rpx;
+  height: 28rpx;
+  border: 4rpx solid #F0EBE5;
+  border-top-color: #C97B4A;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

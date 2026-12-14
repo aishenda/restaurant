@@ -1,0 +1,109 @@
+.type-wrap {
+  display: flex;
+  padding: 0 32rpx;
+  gap: 20rpx;
+}
+
+.type-item {
+  flex: 1;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.type-item.active {
+  background: #F0E0D2;
+  border-color: #C97B4A;
+}
+
+.type-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2D2A26;
+  margin-bottom: 8rpx;
+}
+
+.type-item.active .type-name {
+  color: #C97B4A;
+}
+
+.type-desc {
+  font-size: 22rpx;
+  color: #A39E98;
+}
+
+.form-wrap {
+  padding: 0 32rpx;
+}
+
+.form-textarea-wrap {
+  align-items: flex-start;
+}
+
+.item-list {
+  padding: 0 32rpx;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+  gap: 20rpx;
+}
+
+.order-item-img {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+  background: #F5F0EA;
+}
+
+.order-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+}
+
+.order-item-price {
+  font-size: 26rpx;
+}
+
+.total-card {
+  margin: 24rpx 32rpx;
+}
+
+.submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  padding: 20rpx 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -4rpx 24rpx rgba(45, 42, 38, 0.06);
+  z-index: 100;
+}
+
+.submit-info {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.submit-btn {
+  width: 260rpx;
+}
