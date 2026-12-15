@@ -19,6 +19,9 @@ public class Order {
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 所属门店ID */
+    private Long storeId;
+
     /** 订单编号 */
     private String orderNo;
 

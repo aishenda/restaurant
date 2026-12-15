@@ -13,7 +13,7 @@ import javax.servlet.http.HttpServletResponse;
 
 /**
  * 管理后台鉴权拦截器
- * 校验 header 中的 admin-token
+ * 解析 admin-token -> AdminContext (adminId / role / merchantId)
  */
 @Component
 @RequiredArgsConstructor
@@ -26,20 +26,46 @@ public class AdminAuthInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
-        // 预检请求放行
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             return true;
         }
         String token = request.getHeader("admin-token");
         if (token == null || token.isEmpty()) {
-            throw new BizException(ResultCode.UNAUTHORIZED.getCode(), "请先登录管理后台");
+            throw new BizException(ResultCode.UNAUTHORIZED.getCode(), "请先登录后台");
         }
         Object val = redisTemplate.opsForValue().get("admin:token:" + token);
         if (val == null) {
             throw new BizException(ResultCode.UNAUTHORIZED.getCode(), "登录已过期，请重新登录");
         }
-        // 续期
+
+        String session = val.toString();
+        String[] parts = session.split(":");
+        if (parts.length >= 4) {
+            // 员工: adminId:role:merchantId:storeId
+            AdminContext.setAdminId(Long.parseLong(parts[0]));
+            AdminContext.setRole(parts[1]);
+            long merchantId = Long.parseLong(parts[2]);
+            long storeId = Long.parseLong(parts[3]);
+            if (merchantId > 0) AdminContext.setMerchantId(merchantId);
+            if (storeId > 0) AdminContext.setStoreId(storeId);
+        } else if (parts.length >= 3) {
+            // 超管/商户: adminId:role:merchantId
+            AdminContext.setAdminId(Long.parseLong(parts[0]));
+            AdminContext.setRole(parts[1]);
+            long merchantId = Long.parseLong(parts[2]);
+            if (merchantId > 0) AdminContext.setMerchantId(merchantId);
+        } else {
+            AdminContext.setAdminId(Long.parseLong(session));
+            AdminContext.setRole("admin");
+        }
+
         redisTemplate.expire("admin:token:" + token, expireSeconds, java.util.concurrent.TimeUnit.SECONDS);
         return true;
+    }
+
+    @Override
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response,
+                                Object handler, Exception ex) {
+        AdminContext.clear();
     }
 }

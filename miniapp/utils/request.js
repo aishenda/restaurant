@@ -47,7 +47,8 @@ function request(options) {
       data,
       header: {
         'Content-Type': 'application/json',
-        'token': wx.getStorageSync('token') || ''
+        'token': wx.getStorageSync('token') || '',
+        'store-id': String(wx.getStorageSync('storeId') || '')
       },
       timeout: 15000,
       success(res) {

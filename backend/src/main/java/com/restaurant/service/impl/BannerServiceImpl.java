@@ -3,6 +3,7 @@ package com.restaurant.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.restaurant.entity.Banner;
 import com.restaurant.mapper.BannerMapper;
+import com.restaurant.config.interceptor.StoreContext;
 import com.restaurant.service.BannerService;
 import com.restaurant.vo.BannerVO;
 import lombok.RequiredArgsConstructor;

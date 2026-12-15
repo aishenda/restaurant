@@ -170,3 +170,24 @@
 .recommend-list {
   padding: 0 32rpx;
 }
+
+.store-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 20rpx;
+  padding: 12rpx 28rpx;
+  background: rgba(201, 123, 74, 0.1);
+  border-radius: 28rpx;
+}
+
+.store-switch-name {
+  font-size: 24rpx;
+  color: #C97B4A;
+  font-weight: 500;
+}
+
+.store-switch-arrow {
+  font-size: 28rpx;
+  color: #C97B4A;
+}

@@ -28,21 +28,44 @@ import java.time.LocalDateTime;
 public class UserServiceImpl implements UserService {
 
     private final UserMapper userMapper;
+    private final com.restaurant.mapper.StoreMapper storeMapper;
+    private final com.restaurant.mapper.MerchantMapper merchantMapper;
     private final WxAuthUtil wxAuthUtil;
     private final TokenUtil tokenUtil;
 
     @Override
     public LoginVO login(LoginDTO dto) {
-        // 1. 微信 code 换 openid
-        String openid = wxAuthUtil.code2Session(dto.getCode());
+        // 1. 根据当前门店找商户的 AppID/AppSecret
+        Long storeId = com.restaurant.config.interceptor.StoreContext.getStoreId();
+        String merchantAppId = null;
+        String merchantAppSecret = null;
+        Long merchantId = 0L;
+        if (storeId != null) {
+            com.restaurant.entity.Store store = storeMapper.selectById(storeId);
+            if (store != null) {
+                merchantId = store.getMerchantId();
+                com.restaurant.entity.Merchant merchant = merchantMapper.selectById(merchantId);
+                if (merchant != null && merchant.getAppId() != null && !merchant.getAppId().isEmpty()) {
+                    merchantAppId = merchant.getAppId();
+                    merchantAppSecret = merchant.getAppSecret();
+                }
+            }
+        }
 
-        // 2. 查询或创建用户
+        // 2. 微信 code 换 openid（用商户的密钥）
+        String openid = wxAuthUtil.code2Session(dto.getCode(), merchantAppId, merchantAppSecret);
+
+        // 3. 同一微信在同一商户下只允许一个用户
         User user = userMapper.selectOne(
-                new LambdaQueryWrapper<User>().eq(User::getOpenid, openid));
+                new LambdaQueryWrapper<User>()
+                        .eq(User::getOpenid, openid)
+                        .eq(User::getMerchantId, merchantId));
         boolean isNew = false;
         if (user == null) {
             user = new User();
             user.setOpenid(openid);
+            user.setMerchantId(merchantId);
+            user.setStoreId(storeId != null ? storeId : 0L);
             user.setNickname(dto.getNickname() != null ? dto.getNickname() : "微信用户" + openid.substring(openid.length() - 6));
             user.setAvatar(dto.getAvatar() != null ? dto.getAvatar() : "");
             user.setGender(dto.getGender() != null ? dto.getGender() : 0);
@@ -51,12 +74,15 @@ public class UserServiceImpl implements UserService {
             isNew = true;
             log.info("新用户注册 openid={}", openid);
         } else {
-            // 更新登录时间与资料
+            // 更新登录时间、资料、当前门店
             if (dto.getNickname() != null) {
                 user.setNickname(dto.getNickname());
             }
             if (dto.getAvatar() != null) {
                 user.setAvatar(dto.getAvatar());
+            }
+            if (storeId != null && !storeId.equals(user.getStoreId())) {
+                user.setStoreId(storeId);
             }
             user.setLastLoginAt(LocalDateTime.now());
             userMapper.updateById(user);

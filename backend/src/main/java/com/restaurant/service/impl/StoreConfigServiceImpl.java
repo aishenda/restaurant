@@ -21,10 +21,32 @@ import java.util.stream.Collectors;
 public class StoreConfigServiceImpl implements StoreConfigService {
 
     private final SysConfigMapper sysConfigMapper;
+    private final com.restaurant.mapper.StoreMapper storeMapper;
 
     @Override
     public StoreInfoVO getStoreInfo() {
         StoreInfoVO vo = new StoreInfoVO();
+
+        // 优先从 sys_store 表读（与管理后台一致）
+        Long storeId = com.restaurant.config.interceptor.StoreContext.getStoreId();
+        if (storeId != null) {
+            com.restaurant.entity.Store store = storeMapper.selectById(storeId);
+            if (store != null) {
+                vo.setStoreName(store.getName());
+                vo.setStorePhone(store.getPhone());
+                vo.setStoreAddress(store.getAddress());
+                vo.setStoreLat(store.getLat() != null ? store.getLat() : 31.230390);
+                vo.setStoreLng(store.getLng() != null ? store.getLng() : 121.473700);
+                vo.setBusinessHours(store.getBusinessHours());
+                vo.setNotice(store.getNotice());
+                vo.setTimeSlots(getTimeSlots());
+                vo.setMinBookingDays(parseInt(getConfigValue("min_booking_days"), 0));
+                vo.setMaxBookingDays(parseInt(getConfigValue("max_booking_days"), 30));
+                return vo;
+            }
+        }
+
+        // 兜底：从 sys_config 读
         vo.setStoreName(getConfigValue("store_name"));
         vo.setStorePhone(getConfigValue("store_phone"));
         vo.setStoreAddress(getConfigValue("store_address"));
@@ -48,8 +70,11 @@ public class StoreConfigServiceImpl implements StoreConfigService {
 
     @Override
     public String getConfigValue(String key) {
+        Long storeId = com.restaurant.config.interceptor.StoreContext.getStoreId();
         SysConfig config = sysConfigMapper.selectOne(
-                new LambdaQueryWrapper<SysConfig>().eq(SysConfig::getConfigKey, key));
+                new LambdaQueryWrapper<SysConfig>()
+                        .eq(SysConfig::getConfigKey, key)
+                        .eq(storeId != null, SysConfig::getStoreId, storeId));
         return config != null ? config.getConfigValue() : "";
     }
 

@@ -23,6 +23,14 @@ public class AuthInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
+        // 解析 store-id 头（所有请求都可以携带）
+        String storeIdStr = request.getHeader("store-id");
+        if (storeIdStr != null && !storeIdStr.isEmpty()) {
+            try {
+                StoreContext.setStoreId(Long.parseLong(storeIdStr));
+            } catch (NumberFormatException ignored) {}
+        }
+
         if (!(handler instanceof HandlerMethod)) {
             return true;
         }
@@ -47,6 +55,7 @@ public class AuthInterceptor implements HandlerInterceptor {
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response,
                                 Object handler, Exception ex) {
         UserContext.clear();
+        StoreContext.clear();
     }
 
     private String resolveToken(HttpServletRequest request) {

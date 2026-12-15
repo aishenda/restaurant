@@ -8,7 +8,16 @@ App({
     statusBarHeight: 0,
     navBarHeight: 44,
     storeInfo: null,
+    storeId: null,
+    storeName: '',
     cartCount: 0
+  },
+
+  setStore(store) {
+    this.globalData.storeId = store.id;
+    this.globalData.storeName = store.name;
+    wx.setStorageSync('storeId', store.id);
+    wx.setStorageSync('storeName', store.name);
   },
 
   onLaunch() {
@@ -20,8 +29,10 @@ App({
       this.globalData.statusBarHeight = 20;
     }
 
-    // token
+    // token & store
     this.globalData.token = wx.getStorageSync('token') || '';
+    this.globalData.storeId = wx.getStorageSync('storeId') || null;
+    this.globalData.storeName = wx.getStorageSync('storeName') || '';
 
     // 静默登录
     if (checkLogin()) {

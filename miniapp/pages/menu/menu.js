@@ -31,7 +31,14 @@ Page({
   },
 
   onShow() {
-    this.loadCart();
+    const app = getApp();
+    const storeName = app.globalData.storeName || '';
+    if (this._lastStoreName !== storeName) {
+      this._lastStoreName = storeName;
+      this.init();
+    } else {
+      this.loadCart();
+    }
   },
 
   async init() {

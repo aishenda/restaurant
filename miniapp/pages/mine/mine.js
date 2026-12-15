@@ -56,6 +56,10 @@ Page({
     wx.navigateTo({ url: '/pages/cart/cart' });
   },
 
+  goStoreList() {
+    wx.navigateTo({ url: '/pages/store/store' });
+  },
+
   callStore() {
     const phone = this.data.storeInfo.storePhone;
     if (phone) {

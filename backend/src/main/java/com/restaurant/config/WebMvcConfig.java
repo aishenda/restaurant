@@ -1,6 +1,7 @@
 package com.restaurant.config;
 
 import com.restaurant.config.interceptor.AdminAuthInterceptor;
+import com.restaurant.config.interceptor.StoreIdInterceptor;
 import com.restaurant.config.interceptor.AuthInterceptor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
@@ -17,9 +18,14 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     private final AuthInterceptor authInterceptor;
     private final AdminAuthInterceptor adminAuthInterceptor;
+    private final StoreIdInterceptor storeIdInterceptor;
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
+        // store-id 解析（所有请求）
+        registry.addInterceptor(storeIdInterceptor)
+                .addPathPatterns("/**");
+
         // 用户端鉴权（排除 admin 和公开接口）
         registry.addInterceptor(authInterceptor)
                 .addPathPatterns("/**")
@@ -29,6 +35,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
                         "/category/list",
                         "/dish/**",
                         "/config/**",
+                        "/store/**",
+                        "/merchant/login",
                         "/admin/**",
                         "/static/**",
                         "/error"
@@ -36,8 +44,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
         // 管理后台鉴权（排除登录页和静态资源，仅拦截 API）
         registry.addInterceptor(adminAuthInterceptor)
-                .addPathPatterns("/admin/**")
-                .excludePathPatterns("/admin/login", "/admin/index.html", "/admin/*.js", "/admin/*.css");
+                .addPathPatterns("/admin/**", "/store/admin/**")
+                .excludePathPatterns("/admin/login", "/admin/index.html", "/admin/js/**", "/admin/css/**", "/admin/*.js", "/admin/*.css");
     }
 
     @Override

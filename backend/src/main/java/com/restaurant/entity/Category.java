@@ -18,6 +18,9 @@ public class Category {
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 所属门店ID */
+    private Long storeId;
+
     /** 分类名称 */
     private String name;
 

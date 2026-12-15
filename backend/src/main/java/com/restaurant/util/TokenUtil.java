@@ -66,4 +66,35 @@ public class TokenUtil {
             redisTemplate.delete(TOKEN_KEY_PREFIX + token);
         }
     }
+
+    // ==================== 商户 Token ====================
+
+    private static final String MERCHANT_TOKEN_KEY = "merchant:token:";
+
+    public String createMerchantToken(Long merchantId) {
+        String token = IdUtil.fastSimpleUUID();
+        redisTemplate.opsForValue().set(MERCHANT_TOKEN_KEY + token, merchantId, expireSeconds, TimeUnit.SECONDS);
+        return token;
+    }
+
+    public Long getMerchantIdFromToken(String token) {
+        if (token == null || token.isEmpty()) return null;
+        Object val = redisTemplate.opsForValue().get(MERCHANT_TOKEN_KEY + token);
+        return val == null ? null : Long.valueOf(val.toString());
+    }
+
+    public Long requireMerchantId(String token) {
+        Long merchantId = getMerchantIdFromToken(token);
+        if (merchantId == null) {
+            throw new BizException(ResultCode.TOKEN_INVALID);
+        }
+        redisTemplate.expire(MERCHANT_TOKEN_KEY + token, expireSeconds, TimeUnit.SECONDS);
+        return merchantId;
+    }
+
+    public void removeMerchantToken(String token) {
+        if (token != null && !token.isEmpty()) {
+            redisTemplate.delete(MERCHANT_TOKEN_KEY + token);
+        }
+    }
 }

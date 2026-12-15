@@ -17,6 +17,9 @@ public class SysConfig {
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 所属门店ID */
+    private Long storeId;
+
     /** 配置键 */
     private String configKey;
 

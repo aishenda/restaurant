@@ -19,6 +19,9 @@ public class Reservation {
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 所属门店ID */
+    private Long storeId;
+
     /** 预约单号 */
     private String reservationNo;
 

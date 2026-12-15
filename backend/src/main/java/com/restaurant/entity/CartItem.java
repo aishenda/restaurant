@@ -17,6 +17,9 @@ public class CartItem {
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 所属门店ID */
+    private Long storeId;
+
     /** 用户ID */
     private Long userId;
 

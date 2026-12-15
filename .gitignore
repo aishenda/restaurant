@@ -4,7 +4,11 @@
 *.war
 *.ear
 target/
-!maven-wrapper.jar
+
+# Node
+node_modules/
+dist/
+.npm/
 
 # Maven
 .mvn/
@@ -20,12 +24,10 @@ mvnw.cmd
 .settings/
 .classpath
 .project
-.factorypath
 
 # OS
 .DS_Store
 Thumbs.db
-desktop.ini
 
 # Logs
 *.log
@@ -34,7 +36,6 @@ logs/
 # Temp
 *.tmp
 *.bak
-*.swp
 *~
 tmp_*.png
 screenshot*.png

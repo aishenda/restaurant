@@ -3,6 +3,7 @@ package com.restaurant.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.restaurant.entity.Category;
 import com.restaurant.mapper.CategoryMapper;
+import com.restaurant.config.interceptor.StoreContext;
 import com.restaurant.service.CategoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

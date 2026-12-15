@@ -9,6 +9,7 @@ import com.restaurant.entity.DishSpec;
 import com.restaurant.mapper.CategoryMapper;
 import com.restaurant.mapper.DishMapper;
 import com.restaurant.mapper.DishSpecMapper;
+import com.restaurant.config.interceptor.StoreContext;
 import com.restaurant.service.DishService;
 import com.restaurant.vo.DishVO;
 import lombok.RequiredArgsConstructor;
@@ -32,8 +33,10 @@ public class DishServiceImpl implements DishService {
 
     @Override
     public List<DishVO> listByCategory(Long categoryId) {
+        Long storeId = StoreContext.getStoreId();
         LambdaQueryWrapper<Dish> wrapper = new LambdaQueryWrapper<Dish>()
                 .eq(Dish::getStatus, 1)
+                .eq(storeId != null, Dish::getStoreId, storeId)
                 .eq(categoryId != null, Dish::getCategoryId, categoryId)
                 .orderByDesc(Dish::getSort)
                 .orderByDesc(Dish::getSales);
@@ -43,8 +46,10 @@ public class DishServiceImpl implements DishService {
 
     @Override
     public List<DishVO> listRecommend() {
+        Long storeId = StoreContext.getStoreId();
         List<Dish> dishes = dishMapper.selectList(new LambdaQueryWrapper<Dish>()
                 .eq(Dish::getStatus, 1)
+                .eq(storeId != null, Dish::getStoreId, storeId)
                 .eq(Dish::getIsRecommend, 1)
                 .orderByDesc(Dish::getSort)
                 .last("limit 6"));

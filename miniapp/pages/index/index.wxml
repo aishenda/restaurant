@@ -4,6 +4,10 @@
     <view class="hero-content">
       <text class="hero-title">悦味轩</text>
       <text class="hero-sub">家常中餐 · 现炒现做 · 鲜香四溢</text>
+      <view class="store-switch" bindtap="goStoreList">
+        <text class="store-switch-name">{{storeName || '切换门店'}}</text>
+        <text class="store-switch-arrow">›</text>
+      </view>
     </view>
   </view>
 

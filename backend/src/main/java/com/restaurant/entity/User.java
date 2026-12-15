@@ -18,6 +18,12 @@ public class User {
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 所属商户ID */
+    private Long merchantId;
+
+    /** 所属门店ID */
+    private Long storeId;
+
     /** 微信openid */
     private String openid;
 

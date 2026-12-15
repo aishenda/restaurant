@@ -19,6 +19,9 @@ public class Dish {
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 所属门店ID */
+    private Long storeId;
+
     /** 分类ID */
     private Long categoryId;
 

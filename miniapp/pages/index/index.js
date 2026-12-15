@@ -6,12 +6,31 @@ Page({
     banners: [],
     storeInfo: {},
     recommendDishes: [],
-    loading: true
+    loading: true,
+    loaded: false,
+    storeName: ''
   },
 
   onLoad() {
     console.log('[index] onLoad');
+    const app = getApp();
+    if (!app.globalData.storeId) {
+      wx.navigateTo({ url: '/pages/store/store' });
+      return;
+    }
+    this.setData({ storeName: app.globalData.storeName || '' });
     this.init();
+  },
+
+  onShow() {
+    const app = getApp();
+    const storeName = app.globalData.storeName || '';
+    if (this.data.storeName !== storeName) {
+      this.setData({ storeName: storeName, loaded: false });
+    }
+    if (app.globalData.storeId && !this.data.loaded) {
+      this.init();
+    }
   },
 
   onPullDownRefresh() {
@@ -32,7 +51,8 @@ Page({
         banners: banners || [],
         storeInfo: storeInfo || {},
         recommendDishes: recommend || [],
-        loading: false
+        loading: false,
+        loaded: true
       });
     } catch (e) {
       console.log('[index] init error', e);
@@ -85,6 +105,10 @@ Page({
 
   goReservation() {
     wx.switchTab({ url: '/pages/reservation/reservation' });
+  },
+
+  goStoreList() {
+    wx.navigateTo({ url: '/pages/store/store' });
   },
 
   goCart() {

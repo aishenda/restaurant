@@ -25,7 +25,7 @@ public class AdminController {
     // ==================== 登录 ====================
 
     @PostMapping("/login")
-    public Result<String> login(@Valid @RequestBody AdminLoginDTO dto) {
+    public Result<java.util.Map<String, Object>> login(@Valid @RequestBody AdminLoginDTO dto) {
         return Result.success(adminService.login(dto));
     }
 
@@ -49,9 +49,10 @@ public class AdminController {
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) Long categoryId,
             @RequestParam(required = false) Integer status,
+            @RequestParam(required = false) Long storeId,
             @RequestParam(defaultValue = "1") long page,
             @RequestParam(defaultValue = "10") long pageSize) {
-        return Result.success(adminService.dishPage(keyword, categoryId, status, page, pageSize));
+        return Result.success(adminService.dishPage(keyword, categoryId, status, storeId, page, pageSize));
     }
 
     @PostMapping("/dish/save")
@@ -116,9 +117,10 @@ public class AdminController {
     public Result<PageResult<Order>> orderPage(
             @RequestParam(required = false) String orderNo,
             @RequestParam(required = false) Integer orderStatus,
+            @RequestParam(required = false) Long storeId,
             @RequestParam(defaultValue = "1") long page,
             @RequestParam(defaultValue = "10") long pageSize) {
-        return Result.success(adminService.orderPage(orderNo, orderStatus, page, pageSize));
+        return Result.success(adminService.orderPage(orderNo, orderStatus, storeId, page, pageSize));
     }
 
     @GetMapping("/order/detail")
@@ -138,9 +140,10 @@ public class AdminController {
     public Result<PageResult<Reservation>> reservationPage(
             @RequestParam(required = false) String phone,
             @RequestParam(required = false) Integer status,
+            @RequestParam(required = false) Long storeId,
             @RequestParam(defaultValue = "1") long page,
             @RequestParam(defaultValue = "10") long pageSize) {
-        return Result.success(adminService.reservationPage(phone, status, page, pageSize));
+        return Result.success(adminService.reservationPage(phone, status, storeId, page, pageSize));
     }
 
     @PutMapping("/reservation/status")
