@@ -6,7 +6,7 @@
     </div>
     <div class="card">
       <div class="toolbar">
-        <input class="form-control" v-model="keyword" placeholder="搜索商户名称" @input="load" />
+        <input class="form-control" v-model="keyword" placeholder="搜索商户名称" @keyup.enter="load" />
         <button class="btn btn-primary btn-sm" @click="load">查询</button>
         <button class="btn btn-outline btn-sm" @click="keyword=''; load()">重置</button>
       </div>
@@ -29,8 +29,8 @@
             </tr>
           </tbody>
         </table>
-        <Pagination :page="page" :page-size="10" :total="total" @change="p => { page = p; load() }" />
         <div v-if="!list.length" class="empty">暂无数据</div>
+        <Pagination :page="page" :page-size="pageSize" :total="total" @change="p => { page = p; load() }" @sizeChange="s => { pageSize = s; page = 1; load() }" />
       </div>
     </div>
 
@@ -74,12 +74,15 @@ const keyword = ref('')
 const showModal = ref(false)
 const toast = ref('')
 const page = ref(1)
+const pageSize = ref(10)
 const total = ref(0)
 const editData = ref({})
 
 async function load() {
   try {
-    const d = await get('/admin/merchant/page?page=' + page.value + '&pageSize=10&keyword=' + encodeURIComponent(keyword.value))
+    const params = new URLSearchParams({ page: page.value, pageSize: pageSize.value })
+    if (keyword.value) params.set('keyword', keyword.value)
+    const d = await get('/admin/merchant/page?' + params)
     list.value = d.records || []
     total.value = d.total || 0
   } catch (e) { showToast(e.message) }
@@ -91,7 +94,7 @@ function openEdit(r) {
 }
 
 async function save() {
-  const d = editData.value
+
   if (!d.username) return showToast('请输入账号')
   if (!d.name) return showToast('请输入商户名称')
   try {

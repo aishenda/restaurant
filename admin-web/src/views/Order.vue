@@ -3,12 +3,10 @@
     <div class="page-header"><div><div class="page-title">订单管理</div><div class="page-desc">查看与处理订单</div></div></div>
     <div class="card">
       <div class="toolbar">
-        <input class="form-control" v-model="keyword" placeholder="搜索订单号" @input="load" />
-        <select class="form-control" v-model="status" @change="load">
-          <option value="">全部状态</option>
-          <option :value="0">待确认</option><option :value="1">已确认</option>
-          <option :value="2">制作中</option><option :value="3">已完成</option><option :value="4">已取消</option>
-        </select>
+        <SearchSelect :model-value="merchantId" :options="merchantOptions" placeholder="全部商户" @update:modelValue="onMerchantChange" style="width:180px" />
+        <SearchSelect v-model="storeId" :options="storeOptions" placeholder="全部门店" style="width:180px" />
+        <input class="form-control" v-model="keyword" placeholder="搜索订单号" @keyup.enter="load" />
+        <SearchSelect v-model="status" :options="statusOptions" placeholder="全部状态" style="width:150px" />
         <button class="btn btn-primary btn-sm" @click="load">查询</button>
         <button class="btn btn-outline btn-sm" @click="keyword='';status='';load()">重置</button>
       </div>
@@ -33,8 +31,8 @@
             </tr>
           </tbody>
         </table>
-        <Pagination :page="page" :page-size="10" :total="total" @change="p => { page = p; load() }" />
         <div v-if="!list.length" class="empty">暂无数据</div>
+        <Pagination :page="page" :page-size="pageSize" :total="total" @change="p => { page = p; load() }" @sizeChange="s => { pageSize = s; page = 1; load() }" />
       </div>
     </div>
     <div v-if="toast" class="toast">{{ toast }}</div>
@@ -42,30 +40,50 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { get, put } from '../api/request'
+import Pagination from '../components/Pagination.vue'
+import SearchSelect from '../components/SearchSelect.vue'
 const ORDER_ST = {0:'待确认',1:'已确认',2:'制作中',3:'已完成',4:'已取消'}
-const list = ref([]); const keyword = ref(''); const status = ref(''); const toast = ref('')
+const list = ref([]); const merchantId = ref(''); const storeId = ref(''); const merchants = ref([]); const stores = ref([]); const keyword = ref(''); const status = ref(''); const toast = ref('')
 const page = ref(1)
+const pageSize = ref(10)
 const total = ref(0); const storeMap = ref({}); const merchantMap = ref({})
+const merchantOptions = computed(() => {
+  return [{ label: '全部商户', value: '' }, ...(merchants.value || []).map(m => ({ label: m.name, value: m.id }))]
+})
+const storeOptions = computed(() => {
+  return [{ label: '全部门店', value: '' }, ...(stores.value || []).map(s => ({ label: s.name, value: s.id }))]
+})
+const statusOptions = [{ label: '全部状态', value: '' }, { label: '待确认', value: 0 }, { label: '已确认', value: 1 }, { label: '制作中', value: 2 }, { label: '已完成', value: 3 }, { label: '已取消', value: 4 }]
 function getStoreName(id) { return storeMap.value[id] || ('门店'+id) }
 async function load() {
   try {
     const params = new URLSearchParams({page:page.value,pageSize:10})
     if (keyword.value) params.set('orderNo', keyword.value)
     if (status.value !== '') params.set('orderStatus', status.value)
+    if (storeId.value) params.set('storeId', storeId.value)
+    if (merchantId.value) params.set('merchantId', merchantId.value)
     const d = await get('/admin/order/page?'+params)
     list.value = d.records || []
     total.value = d.total || 0
-    const stores = await get('/store/admin/list')
-    stores.forEach(s => { storeMap.value[s.id] = s.name; storeMap.value[s.id + '_merchant'] = s.merchantId })
-    const merchants = await get('/admin/merchant/list')
-    merchants.forEach(m => merchantMap.value[m.id] = m.name)
+    stores.value = await get('/store/admin/list') || []
+    stores.value.forEach(s => storeMap.value[s.id] = s.name)
+    merchants.value = await get('/admin/merchant/list') || []
+    merchants.value.forEach(m => merchantMap.value[m.id] = m.name)
+    stores.value.forEach(s => { storeMap.value[s.id] = s.name; storeMap.value[s.id + '_merchant'] = s.merchantId })
+
+    merchants.value.forEach(m => merchantMap.value[m.id] = m.name)
   } catch(e){ showToast(e.message) }
 }
 async function setStatus(id, st) {
   if (st==4 && !confirm('确定取消该订单？')) return
   try { await put(`/admin/order/status?id=${id}&status=${st}`); showToast('操作成功'); load() } catch(e){ showToast(e.message) }
+}
+function onMerchantChange(val) { merchantId.value = val; storeId.value = ''; page.value = 1; load() }
+function getMerchantNameByStore(sid) {
+  const mid = storeMap.value[sid + '_merchant']
+  return merchantMap.value[mid] || '-'
 }
 function showToast(msg) { toast.value=msg; setTimeout(()=>toast.value='',2500) }
 onMounted(load)

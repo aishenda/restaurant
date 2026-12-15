@@ -1,16 +1,26 @@
 <template>
-  <div class="pagination" v-if="totalPages > 1">
-    <button :disabled="page <= 1" @click="go(page - 1)">上一页</button>
-    <template v-for="p in displayPages" :key="p">
-      <button v-if="p === '...'" disabled>...</button>
-      <button v-else :class="{ active: p === page }" @click="go(p)">{{ p }}</button>
-    </template>
-    <button :disabled="page >= totalPages" @click="go(page + 1)">下一页</button>
+  <div class="pagination-bar">
+    <div class="pagination-left">
+      <span class="pagination-label">共 {{ total }} 条</span>
+    </div>
+    <div class="pagination-center">
+      <button class="page-btn" :disabled="page <= 1" @click="go(page - 1)">上一页</button>
+      <template v-for="p in displayPages" :key="p">
+        <button v-if="p === '...'" class="page-btn ellipsis" disabled>...</button>
+        <button v-else class="page-btn" :class="{ active: p === page }" @click="go(p)">{{ p }}</button>
+      </template>
+      <button class="page-btn" :disabled="page >= totalPages" @click="go(page + 1)">下一页</button>
+    </div>
+    <div class="pagination-right">
+      <select v-model="currentSize" @change="onSizeChange" class="page-size-select">
+        <option v-for="s in sizeOptions" :key="s" :value="s">{{ s }}条/页</option>
+      </select>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 const props = defineProps({
   page: { type: Number, default: 1 },
@@ -18,9 +28,14 @@ const props = defineProps({
   total: { type: Number, default: 0 }
 })
 
-const emit = defineEmits(['change'])
+const emit = defineEmits(['change', 'sizeChange'])
 
-const totalPages = computed(() => Math.ceil(props.total / props.pageSize))
+const sizeOptions = [10, 20, 50, 100]
+const currentSize = ref(props.pageSize)
+
+watch(() => props.pageSize, v => currentSize.value = v)
+
+const totalPages = computed(() => Math.ceil(props.total / currentSize.value))
 
 const displayPages = computed(() => {
   const pages = []
@@ -43,4 +58,91 @@ function go(p) {
     emit('change', p)
   }
 }
+
+function onSizeChange() {
+  emit('sizeChange', currentSize.value)
+}
 </script>
+
+<style scoped>
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: var(--space-lg);
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.pagination-left {
+  order: 3;
+}
+
+.pagination-label {
+  font-size: var(--font-sm);
+  color: var(--text-hint);
+}
+
+.pagination-center {
+  order: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-right {
+  order: 2;
+}
+
+.page-btn {
+  height: 36px;
+  min-width: 36px;
+  padding: 0 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-white);
+  cursor: pointer;
+  font-size: var(--font-sm);
+  transition: all 0.15s;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.page-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.page-btn.ellipsis {
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+
+.page-size-select {
+  height: 36px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: var(--font-sm);
+  outline: none;
+  background: var(--bg-white);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+</style>

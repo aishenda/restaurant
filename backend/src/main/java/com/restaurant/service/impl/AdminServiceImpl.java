@@ -172,8 +172,8 @@ public class AdminServiceImpl implements AdminService {
     // ==================== 菜品管理 ====================
 
     @Override
-    public PageResult<Dish> dishPage(String keyword, Long categoryId, Integer status, Long storeId, long page, long pageSize) {
-        Long merchantId = AdminContext.getMerchantId();
+    public PageResult<Dish> dishPage(String keyword, Long categoryId, Integer status, Long storeId, Long merchantIdParam, long page, long pageSize) {
+        Long merchantId = merchantIdParam != null ? merchantIdParam : AdminContext.getMerchantId();
         LambdaQueryWrapper<Dish> wrapper = new LambdaQueryWrapper<Dish>()
                 .like(keyword != null && !keyword.isEmpty(), Dish::getName, keyword)
                 .eq(categoryId != null, Dish::getCategoryId, categoryId)
@@ -246,8 +246,8 @@ public class AdminServiceImpl implements AdminService {
     // ==================== 订单管理 ====================
 
     @Override
-    public PageResult<Order> orderPage(String orderNo, Integer orderStatus, Long storeId, long page, long pageSize) {
-        Long merchantId = AdminContext.getMerchantId();
+    public PageResult<Order> orderPage(String orderNo, Integer orderStatus, Long storeId, Long merchantIdParam, long page, long pageSize) {
+        Long merchantId = merchantIdParam != null ? merchantIdParam : AdminContext.getMerchantId();
         LambdaQueryWrapper<Order> wrapper = new LambdaQueryWrapper<Order>()
                 .like(orderNo != null && !orderNo.isEmpty(), Order::getOrderNo, orderNo)
                 .eq(orderStatus != null, Order::getOrderStatus, orderStatus)
@@ -289,8 +289,8 @@ public class AdminServiceImpl implements AdminService {
     // ==================== 预约管理 ====================
 
     @Override
-    public PageResult<Reservation> reservationPage(String phone, Integer status, Long storeId, long page, long pageSize) {
-        Long merchantId = AdminContext.getMerchantId();
+    public PageResult<Reservation> reservationPage(String phone, Integer status, Long storeId, Long merchantIdParam, long page, long pageSize) {
+        Long merchantId = merchantIdParam != null ? merchantIdParam : AdminContext.getMerchantId();
         LambdaQueryWrapper<Reservation> wrapper = new LambdaQueryWrapper<Reservation>()
                 .like(phone != null && !phone.isEmpty(), Reservation::getPhone, phone)
                 .eq(status != null, Reservation::getStatus, status)

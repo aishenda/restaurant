@@ -29,6 +29,7 @@
           </tbody>
         </table>
         <div v-if="!list.length" class="empty">暂无数据</div>
+        <Pagination :page="page" :page-size="pageSize" :total="total" @change="p => { page = p; load() }" @sizeChange="s => { pageSize = s; page = 1; load() }" />
       </div>
     </div>
     <div v-if="showModal" class="modal-mask" @click.self="showModal=false">
@@ -58,17 +59,51 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { get, post, del } from '../api/request'
-const list = ref([]); const showModal = ref(false); const toast = ref(''); const editData = ref({})
+import Pagination from '../components/Pagination.vue'
+import SearchSelect from '../components/SearchSelect.vue'
+const list = ref([]); const showModal = ref(false); const toast = ref('')
+const page = ref(1)
+const total = ref(0)
+const pageSize = ref(10); const editData = ref({})
 const merchantId = ref(''); const merchants = ref([]); const merchantMap = ref({})
-async function load() { try { list.value = await get('/store/admin/list') } catch(e){ showToast(e.message) } }
+const allData = ref([])
+async function load() {
+  try {
+    const data = await get('/store/admin/list')
+    console.log('[Store] raw data:', data)
+    allData.value = Array.isArray(data) ? data : (data && data.records) ? data.records : []
+    // 加载商户下拉
+    if (!merchants.value.length) {
+      try {
+        merchants.value = await get('/admin/merchant/list') || []
+        merchants.value.forEach(m => merchantMap.value[m.id] = m.name)
+      } catch(e) { console.warn('[Store] merchant load failed:', e) }
+    }
+    // 商户筛选
+    if (merchantId.value) {
+      allData.value = allData.value.filter(s => s.merchantId == merchantId.value)
+    }
+    renderPage()
+  } catch(e) {
+    console.error('[Store] load failed:', e)
+    showToast(e.message || '加载失败')
+  }
+}
 function openEdit(r) { editData.value = r ? {...r} : { status:1 }; showModal.value = true }
 async function save() {
   if (!editData.value.name) return showToast('请输入门店名称')
   try { await post('/store/admin/save', editData.value); showToast('保存成功'); showModal.value=false; load() } catch(e){ showToast(e.message) }
 }
 async function remove(id) { if(!confirm('确定删除？'))return; try{ await del('/store/admin/delete?id='+id); showToast('已删除'); load() }catch(e){ showToast(e.message) } }
+function getMerchantName(id) { return merchantMap.value[id] || '-' }
+function renderPage() {
+  const arr = allData.value || []
+  total.value = arr.length
+  const start = (page.value - 1) * pageSize.value
+  list.value = arr.slice(start, start + pageSize.value)
+}
 function showToast(msg) { toast.value=msg; setTimeout(()=>toast.value='',2500) }
 onMounted(load)
 </script>

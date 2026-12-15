@@ -50,9 +50,10 @@ public class AdminController {
             @RequestParam(required = false) Long categoryId,
             @RequestParam(required = false) Integer status,
             @RequestParam(required = false) Long storeId,
+            @RequestParam(required = false) Long merchantId,
             @RequestParam(defaultValue = "1") long page,
             @RequestParam(defaultValue = "10") long pageSize) {
-        return Result.success(adminService.dishPage(keyword, categoryId, status, storeId, page, pageSize));
+        return Result.success(adminService.dishPage(keyword, categoryId, status, storeId, merchantId, page, pageSize));
     }
 
     @PostMapping("/dish/save")
@@ -118,9 +119,10 @@ public class AdminController {
             @RequestParam(required = false) String orderNo,
             @RequestParam(required = false) Integer orderStatus,
             @RequestParam(required = false) Long storeId,
+            @RequestParam(required = false) Long merchantId,
             @RequestParam(defaultValue = "1") long page,
             @RequestParam(defaultValue = "10") long pageSize) {
-        return Result.success(adminService.orderPage(orderNo, orderStatus, storeId, page, pageSize));
+        return Result.success(adminService.orderPage(orderNo, orderStatus, storeId, merchantId, page, pageSize));
     }
 
     @GetMapping("/order/detail")
@@ -141,9 +143,10 @@ public class AdminController {
             @RequestParam(required = false) String phone,
             @RequestParam(required = false) Integer status,
             @RequestParam(required = false) Long storeId,
+            @RequestParam(required = false) Long merchantId,
             @RequestParam(defaultValue = "1") long page,
             @RequestParam(defaultValue = "10") long pageSize) {
-        return Result.success(adminService.reservationPage(phone, status, storeId, page, pageSize));
+        return Result.success(adminService.reservationPage(phone, status, storeId, merchantId, page, pageSize));
     }
 
     @PutMapping("/reservation/status")

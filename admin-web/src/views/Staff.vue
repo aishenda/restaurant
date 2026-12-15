@@ -5,6 +5,12 @@
       <button class="btn btn-primary btn-sm" @click="openEdit()">+ 新增员工</button>
     </div>
     <div class="card">
+      <div class="toolbar">
+        <SearchSelect :model-value="merchantId" :options="merchantOptions" placeholder="全部商户" @update:modelValue="onMerchantChange" style="width:180px" />
+        <SearchSelect v-model="storeId" :options="storeOptions" placeholder="全部门店" style="width:180px" />
+        <button class="btn btn-primary btn-sm" @click="page=1; load()">查询</button>
+        <button class="btn btn-outline btn-sm" @click="merchantId='';storeId='';page=1; load()">重置</button>
+      </div>
       <div class="table-wrap">
         <table>
           <thead><tr><th>ID</th><th>商户</th><th>门店</th><th>账号</th><th>姓名</th><th>电话</th><th>角色</th><th>状态</th><th>操作</th></tr></thead>
@@ -25,8 +31,8 @@
             </tr>
           </tbody>
         </table>
-        <Pagination :page="page" :page-size="10" :total="total" @change="p => { page = p; load() }" />
         <div v-if="!list.length" class="empty">暂无员工</div>
+        <Pagination :page="page" :page-size="pageSize" :total="total" @change="p => { page = p; load() }" @sizeChange="s => { pageSize = s; page = 1; load() }" />
       </div>
     </div>
     <div v-if="showModal" class="modal-mask" @click.self="showModal=false">
@@ -39,16 +45,11 @@
         <div class="form-row">
           <div class="form-group"><label>电话</label><input class="form-control" v-model="editData.phone" /></div>
           <div class="form-group"><label>角色</label>
-            <select class="form-control" v-model="editData.role">
-              <option value="store_manager">店长</option>
-              <option value="cashier">收银员</option>
-            </select>
+            <SearchSelect v-model="editData.role" :options="roleOptions" placeholder="选择角色" />
           </div>
         </div>
         <div class="form-group"><label>门店</label>
-          <select class="form-control" v-model="editData.storeId">
-            <option v-for="s in stores" :key="s.id" :value="s.id">{{ s.name }}</option>
-          </select>
+          <SearchSelect v-model="editData.storeId" :options="storeSelectOptions" placeholder="选择门店" />
         </div>
         <div class="form-group"><label>密码（留空不修改）</label><input class="form-control" v-model="editData.password" /></div>
         <div class="form-group"><label>状态</label>
@@ -65,13 +66,23 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { get, post, del } from '../api/request'
 import Pagination from '../components/Pagination.vue'
-const list = ref([]); const stores = ref([]); const storeMap = ref({})
+import SearchSelect from '../components/SearchSelect.vue'
+const list = ref([]); const merchantId = ref(''); const storeId = ref(''); const merchants = ref([]); const stores = ref([]); const storeMap = ref({}); const merchantMap = ref({})
 const showModal = ref(false); const toast = ref('')
 const page = ref(1)
+const pageSize = ref(10)
 const total = ref(0); const editData = ref({})
+const merchantOptions = computed(() => {
+  return [{ label: '全部商户', value: '' }, ...(merchants.value || []).map(m => ({ label: m.name, value: m.id }))]
+})
+const storeOptions = computed(() => {
+  return [{ label: '全部门店', value: '' }, ...(stores.value || []).map(s => ({ label: s.name, value: s.id }))]
+})
+const roleOptions = [{ label: '店长', value: 'store_manager' }, { label: '收银员', value: 'cashier' }]
+const storeSelectOptions = computed(() => (stores.value || []).map(s => ({ label: s.name, value: s.id })))
 function getStoreName(id) { return storeMap.value[id] || ('门店' + id) }
 function getMerchantName(id) { return merchantMap.value[id] || '-' }
 async function load() {
@@ -81,6 +92,8 @@ async function load() {
     total.value = d.total || 0
     stores.value = await get('/store/admin/list')
     stores.value.forEach(s => storeMap.value[s.id] = s.name)
+    merchants.value = await get('/admin/merchant/list') || []
+    merchants.value.forEach(m => merchantMap.value[m.id] = m.name)
   } catch (e) { showToast(e.message) }
 }
 function openEdit(r) { editData.value = r ? { ...r, password: '' } : { status: 1, role: 'cashier', password: '' }; showModal.value = true }
@@ -92,6 +105,7 @@ async function remove(id) {
   if (!confirm('确定删除？')) return
   try { await del('/admin/staff/delete?id=' + id); showToast('已删除'); load() } catch (e) { showToast(e.message) }
 }
+function onMerchantChange(val) { merchantId.value = val; storeId.value = ''; page.value = 1; load() }
 function showToast(msg) { toast.value = msg; setTimeout(() => toast.value = '', 2500) }
 onMounted(load)
 </script>

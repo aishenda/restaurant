@@ -21,7 +21,7 @@ public interface AdminService {
     Map<String, Object> dashboard();
 
     // ===== 菜品管理 =====
-    PageResult<Dish> dishPage(String keyword, Long categoryId, Integer status, Long storeId, long page, long pageSize);
+    PageResult<Dish> dishPage(String keyword, Long categoryId, Integer status, Long storeId, Long merchantIdParam, long page, long pageSize);
     void saveDish(Dish dish);
     void deleteDish(Long id);
     void updateDishStatus(Long id, Integer status);
@@ -32,12 +32,12 @@ public interface AdminService {
     void deleteCategory(Long id);
 
     // ===== 订单管理 =====
-    PageResult<Order> orderPage(String orderNo, Integer orderStatus, Long storeId, long page, long pageSize);
+    PageResult<Order> orderPage(String orderNo, Integer orderStatus, Long storeId, Long merchantIdParam, long page, long pageSize);
     Map<String, Object> orderDetail(Long id);
     void updateOrderStatus(Long id, Integer status);
 
     // ===== 预约管理 =====
-    PageResult<Reservation> reservationPage(String phone, Integer status, Long storeId, long page, long pageSize);
+    PageResult<Reservation> reservationPage(String phone, Integer status, Long storeId, Long merchantIdParam, long page, long pageSize);
     void updateReservationStatus(Long id, Integer status, String reason);
 
     // ===== 轮播管理 =====

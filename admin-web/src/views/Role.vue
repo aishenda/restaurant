@@ -22,6 +22,7 @@
           </tbody>
         </table>
         <div v-if="!list.length" class="empty">暂无角色</div>
+        <Pagination :page="page" :page-size="pageSize" :total="total" @change="p => { page = p; load() }" @sizeChange="s => { pageSize = s; page = 1; load() }" />
       </div>
     </div>
     <div v-if="showModal" class="modal-mask" @click.self="showModal=false">
@@ -47,8 +48,13 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { get, post, del } from '../api/request'
-const list = ref([]); const showModal = ref(false); const toast = ref(''); const editData = ref({})
-async function load() { try { list.value = await get('/admin/role/list') } catch (e) { showToast(e.message) } }
+import Pagination from '../components/Pagination.vue'
+const list = ref([]); const showModal = ref(false); const toast = ref('')
+const page = ref(1)
+const total = ref(0)
+const pageSize = ref(10); const editData = ref({})
+async function load() { try { const data = await get('/admin/role/list')
+    renderPage() } catch (e) { showToast(e.message) } }
 function openEdit(r) { editData.value = r ? { ...r } : { status: 1, permissions: '[]' }; showModal.value = true }
 async function save() {
   if (!editData.value.roleKey) return showToast('请输入角色标识')
@@ -58,6 +64,11 @@ async function save() {
 async function remove(id) {
   if (!confirm('确定删除？')) return
   try { await del('/admin/role/delete?id=' + id); showToast('已删除'); load() } catch (e) { showToast(e.message) }
+}
+const allData = ref([])
+function renderPage() {
+  total.value = (allData.value || []).length
+  list.value = (allData.value || []).slice((page.value - 1) * pageSize, page.value * pageSize.value)
 }
 function showToast(msg) { toast.value = msg; setTimeout(() => toast.value = '', 2500) }
 onMounted(load)
